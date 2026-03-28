@@ -1,0 +1,457 @@
+/**
+ * Route-level SEO metadata used by the Express server to inject into HTML
+ * before serving to browsers and crawlers. This ensures Google sees full
+ * meta tags on the first crawl pass (no JS execution needed).
+ */
+
+export interface RouteMeta {
+  title: string;
+  description: string;
+  canonical: string;
+  type: "website" | "article";
+  keywords: string;
+  robots?: string;
+  datePublished?: string;
+  dateModified?: string;
+  schema?: object[];
+}
+
+const SITE_URL = "https://toptradingstrategy.com";
+const SITE_NAME = "TopTradingStrategy.com";
+const ORG = { "@type": "Organization", name: SITE_NAME };
+
+const strategyMeta: Record<string, { title: string; description: string; keywords: string }> = {
+  "rsi-2-mean-reversion": {
+    title: "RSI(2) Mean Reversion Strategy — 75%+ Win Rate Backtested Trading System",
+    description: "Learn the RSI(2) mean reversion trading strategy by Larry Connors. Backtested over 10+ years with 75-79% win rate. Complete entry/exit rules, Pine Script code, and risk management guide.",
+    keywords: "RSI(2) strategy, RSI 2 mean reversion, Larry Connors RSI, backtested mean reversion, short term trading strategies, RSI trading system",
+  },
+  "volatility-contraction-pattern": {
+    title: "VCP Trading Strategy by Mark Minervini — Volatility Contraction Pattern Guide",
+    description: "Master the Volatility Contraction Pattern (VCP) by Mark Minervini. 65-75% win rate with 20-35% average gains. Complete breakout trading rules, pattern examples, and position sizing guide.",
+    keywords: "VCP pattern, volatility contraction pattern, Mark Minervini strategy, breakout trading, growth stock trading, CANSLIM",
+  },
+  "internal-bar-strength": {
+    title: "Internal Bar Strength (IBS) Trading Strategy — Quantitative Mean Reversion System",
+    description: "Learn the IBS trading strategy for short-term mean reversion. 60-70% win rate on SPY and large-cap stocks. Complete formula, entry/exit rules, and backtesting results.",
+    keywords: "IBS trading strategy, internal bar strength, quantitative trading, mean reversion indicator, SPY trading strategy",
+  },
+  "gap-and-go": {
+    title: "Gap and Go Trading Strategy — Intraday Gap Reversal System for S&P 500",
+    description: "Learn the Gap and Go trading strategy for profiting from gap-down reversals. ~65% win rate on SPY with complete entry rules, IBS and RSI filters, and backtested performance data.",
+    keywords: "gap and go strategy, gap trading, gap reversal, intraday trading strategy, S&P 500 day trading, gap fill rate",
+  },
+  "bollinger-bands-mean-reversion": {
+    title: "Bollinger Bands Mean Reversion Strategy — Complete Trading Guide",
+    description: "Master the Bollinger Bands mean reversion trading strategy. 60-70% win rate with detailed entry/exit rules, optimal settings, and backtested results across stocks, ETFs, and forex.",
+    keywords: "Bollinger Bands strategy, Bollinger Bands mean reversion, John Bollinger, BB trading system, oversold trading strategy",
+  },
+  "monday-reversal": {
+    title: "Monday Reversal Trading Strategy — Weekly Seasonal Pattern with 58-65% Win Rate",
+    description: "Learn the Monday Reversal trading strategy exploiting the documented Monday effect. Backtested weekly pattern with 0.81% average gain. Complete rules, RSI filters, and automation guide.",
+    keywords: "Monday reversal strategy, Monday effect, day of week effect, weekly trading strategy, seasonal trading pattern",
+  },
+  "overnight-swing-trading": {
+    title: "Overnight Swing Trading Strategy — Capture the Overnight Return Premium",
+    description: "Learn the overnight swing trading strategy that exploits the documented overnight return anomaly. 55-60% win rate with only 8% market exposure. Complete rules and risk management guide.",
+    keywords: "overnight trading strategy, overnight return premium, swing trading overnight, close to open returns, low exposure trading",
+  },
+  "trend-following-200-day-sma": {
+    title: "200-Day Moving Average Trading Strategy — Trend Following System That Beats Bear Markets",
+    description: "Learn the 200-day SMA trend following strategy used by Paul Tudor Jones and Meb Faber. Backtested market timing system that reduces drawdowns by 60%+. Complete rules and implementation guide.",
+    keywords: "200 day moving average strategy, trend following, Paul Tudor Jones, Meb Faber, market timing, SMA trading system",
+  },
+};
+
+export function getRouteMeta(pathname: string): RouteMeta {
+  // Home
+  if (pathname === "/") {
+    return {
+      title: "Top Trading Strategies — 8 Proven Backtested Day Trading & Swing Trading Systems",
+      description: "Discover 8 proven, backtested trading strategies for day trading and swing trading US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data.",
+      canonical: SITE_URL + "/",
+      type: "website",
+      keywords: "trading strategies, day trading strategies, swing trading strategies, backtested trading strategies, mean reversion trading, trend following, RSI trading strategy, Pine Script, TradingView strategies",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: SITE_URL + "/",
+          description: "Proven backtested trading strategies for day trading and swing trading US stocks",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: SITE_URL + "/",
+          description: "Your premier source for proven, backtested trading strategies and professional trading education.",
+        },
+      ],
+    };
+  }
+
+  // Strategy pages
+  const strategyMatch = pathname.match(/^\/strategy\/(.+)$/);
+  if (strategyMatch) {
+    const slug = strategyMatch[1];
+    const meta = strategyMeta[slug];
+    if (meta) {
+      return {
+        title: meta.title,
+        description: meta.description,
+        canonical: `${SITE_URL}/strategy/${slug}`,
+        type: "article",
+        keywords: meta.keywords,
+        datePublished: "2026-01-01",
+        dateModified: "2026-03-01",
+        schema: [
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: meta.title,
+            description: meta.description,
+            author: ORG,
+            publisher: ORG,
+            datePublished: "2026-01-01",
+            dateModified: "2026-03-01",
+            mainEntityOfPage: `${SITE_URL}/strategy/${slug}`,
+          },
+        ],
+      };
+    }
+  }
+
+  // Top Traders
+  if (pathname === "/top-traders") {
+    return {
+      title: "Top Traders of All Time — Trading Philosophies, Strategies & Free Resources",
+      description: "Explore profiles of the greatest traders in history including Paul Tudor Jones, Mark Minervini, Jesse Livermore, and Ed Seykota. Learn their trading philosophies and access their free resources.",
+      canonical: SITE_URL + "/top-traders",
+      type: "article",
+      keywords: "top traders, best traders in the world, famous stock traders, trading legends, Paul Tudor Jones, Mark Minervini, Jesse Livermore",
+      datePublished: "2026-01-15",
+      dateModified: "2026-03-01",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Top Traders of All Time",
+          description: "Profiles of the greatest traders in history with their philosophies and free resources.",
+          author: ORG,
+          publisher: ORG,
+          datePublished: "2026-01-15",
+          dateModified: "2026-03-01",
+          mainEntityOfPage: SITE_URL + "/top-traders",
+        },
+      ],
+    };
+  }
+
+  // Strategy vs Setup
+  if (pathname === "/trading-strategy-vs-setup") {
+    return {
+      title: "Trading Strategy vs Trading Setup — Key Differences Every Trader Must Know",
+      description: "Understand the critical difference between a trading strategy and a trading setup. Learn how strategies provide the complete system while setups are individual trade opportunities.",
+      canonical: SITE_URL + "/trading-strategy-vs-setup",
+      type: "article",
+      keywords: "trading strategy vs trading setup, difference between strategy and setup, what is a trading strategy, trading system components",
+      datePublished: "2026-02-01",
+      dateModified: "2026-03-01",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Trading Strategy vs Trading Setup — Key Differences",
+          author: ORG,
+          publisher: ORG,
+          datePublished: "2026-02-01",
+          dateModified: "2026-03-01",
+          mainEntityOfPage: SITE_URL + "/trading-strategy-vs-setup",
+        },
+      ],
+    };
+  }
+
+  // Best Trading Journal
+  if (pathname === "/best-trading-journal") {
+    return {
+      title: "Best Trading Journal 2026 — Free Excel Template Download + Complete Guide",
+      description: "Download our free trading journal Excel template and learn how to track your trades effectively. Includes position sizing calculator, performance metrics, and strategy-specific tracking.",
+      canonical: SITE_URL + "/best-trading-journal",
+      type: "article",
+      keywords: "best trading journal, free trading journal template, trading journal Excel, how to keep a trading journal, trade tracking spreadsheet",
+      datePublished: "2026-02-10",
+      dateModified: "2026-03-01",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Best Trading Journal 2026 — Free Excel Template + Guide",
+          author: ORG,
+          publisher: ORG,
+          datePublished: "2026-02-10",
+          dateModified: "2026-03-01",
+          mainEntityOfPage: SITE_URL + "/best-trading-journal",
+        },
+      ],
+    };
+  }
+
+  // Backtest Results
+  if (pathname === "/backtest-results") {
+    return {
+      title: "Backtest Results — 10+ Years Historical Performance Data for 8 Trading Strategies",
+      description: "Comprehensive backtesting results for 8 proven trading strategies. Compare annual returns, win rates, Sharpe ratios, and maximum drawdowns across 10+ years of historical data.",
+      canonical: SITE_URL + "/backtest-results",
+      type: "article",
+      keywords: "backtesting results, trading strategy performance, historical trading data, strategy comparison, backtest annual returns",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Backtest Results — 10+ Years Historical Performance Data",
+          author: ORG,
+          publisher: ORG,
+          mainEntityOfPage: SITE_URL + "/backtest-results",
+        },
+      ],
+    };
+  }
+
+  // Glossary
+  if (pathname === "/glossary") {
+    return {
+      title: "Trading Glossary A-Z — 50+ Essential Trading Terms Explained",
+      description: "Complete trading glossary with 50+ essential terms every trader needs to know. From RSI and Bollinger Bands to position sizing and profit factor. Clear definitions with strategy examples.",
+      canonical: SITE_URL + "/glossary",
+      type: "article",
+      keywords: "trading glossary, trading terms, what is RSI, what is mean reversion, trading definitions, stock market terms, day trading glossary",
+      datePublished: "2026-01-20",
+      dateModified: "2026-03-01",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Trading Glossary A-Z — 50+ Essential Trading Terms Explained",
+          author: ORG,
+          publisher: ORG,
+          datePublished: "2026-01-20",
+          dateModified: "2026-03-01",
+          mainEntityOfPage: SITE_URL + "/glossary",
+        },
+      ],
+    };
+  }
+
+  // How to Backtest
+  if (pathname === "/how-to-backtest") {
+    return {
+      title: "How to Backtest a Trading Strategy — Complete Step-by-Step Guide (2026)",
+      description: "Learn how to backtest a trading strategy the right way. Step-by-step guide covering data quality, avoiding curve-fitting, realistic assumptions, and evaluating results.",
+      canonical: SITE_URL + "/how-to-backtest",
+      type: "article",
+      keywords: "how to backtest a trading strategy, backtesting guide, trading strategy backtesting, TradingView backtesting, Pine Script backtesting, avoid curve fitting",
+      datePublished: "2026-01-25",
+      dateModified: "2026-03-01",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "How to Backtest a Trading Strategy — Complete Guide",
+          author: ORG,
+          publisher: ORG,
+          datePublished: "2026-01-25",
+          dateModified: "2026-03-01",
+          mainEntityOfPage: SITE_URL + "/how-to-backtest",
+        },
+      ],
+    };
+  }
+
+  // Strategy Quiz
+  if (pathname === "/strategy-quiz") {
+    return {
+      title: "Which Trading Strategy Is Right for You? — Free Strategy Quiz",
+      description: "Take our free 2-minute quiz to find the best trading strategy for your experience level, time commitment, risk tolerance, and capital. Personalized recommendations from 8 backtested strategies.",
+      canonical: SITE_URL + "/strategy-quiz",
+      type: "website",
+      keywords: "which trading strategy is best for me, trading strategy quiz, best strategy for beginners, trading style quiz, find my trading strategy",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Trading Strategy Quiz",
+          description: "Free interactive quiz to find the best trading strategy for your profile.",
+          url: SITE_URL + "/strategy-quiz",
+          applicationCategory: "FinanceApplication",
+        },
+      ],
+    };
+  }
+
+  // Pine Script Tutorial
+  if (pathname === "/pine-script-tutorial") {
+    return {
+      title: "Pine Script Tutorial for Beginners — Learn TradingView Scripting (2026 Guide)",
+      description: "Complete Pine Script tutorial for beginners. Learn to code trading strategies and indicators on TradingView with real examples.",
+      canonical: SITE_URL + "/pine-script-tutorial",
+      type: "article",
+      keywords: "Pine Script tutorial, TradingView Pine Script, learn Pine Script, Pine Script for beginners, Pine Script strategy",
+      datePublished: "2026-02-05",
+      dateModified: "2026-03-01",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Pine Script Tutorial for Beginners",
+          author: ORG,
+          publisher: ORG,
+          datePublished: "2026-02-05",
+          dateModified: "2026-03-01",
+          mainEntityOfPage: SITE_URL + "/pine-script-tutorial",
+        },
+      ],
+    };
+  }
+
+  // Comparison pages
+  if (pathname.startsWith("/compare/")) {
+    const slug = pathname.replace("/compare/", "");
+    const titles: Record<string, string> = {
+      "rsi-vs-bollinger-bands": "RSI vs Bollinger Bands — Which Mean Reversion Indicator Wins?",
+      "day-trading-vs-swing-trading": "Day Trading vs Swing Trading — Complete Comparison Guide",
+      "mean-reversion-vs-trend-following": "Mean Reversion vs Trend Following — Which Strategy Wins?",
+    };
+    return {
+      title: titles[slug] || "Trading Strategy Comparison — TopTradingStrategy.com",
+      description: "Side-by-side comparison of trading approaches with backtested data, pros and cons, and expert verdict.",
+      canonical: SITE_URL + pathname,
+      type: "article",
+      keywords: slug.replace(/-/g, " ") + ", trading comparison, which strategy is better",
+      datePublished: "2026-02-01",
+      dateModified: "2026-03-01",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: titles[slug] || "Trading Strategy Comparison",
+          author: ORG,
+          publisher: ORG,
+          datePublished: "2026-02-01",
+          dateModified: "2026-03-01",
+          mainEntityOfPage: SITE_URL + pathname,
+        },
+      ],
+    };
+  }
+
+  // Custom Index Builder
+  if (pathname === "/custom-index-builder") {
+    return {
+      title: "Custom Index Builder — Create Your Own Weighted Stock Index | Free Tool",
+      description: "Build and visualize custom weighted stock indices. Compare your custom index against SPY, QQQ, or any benchmark. Free tool with performance stats, Sharpe ratio, and max drawdown analysis.",
+      canonical: SITE_URL + "/custom-index-builder",
+      type: "website",
+      keywords: "custom index builder, create stock index, portfolio index tool, weighted stock index, custom benchmark builder, portfolio performance tracker",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Custom Index Builder",
+          description: "Build custom weighted stock indices and compare against benchmarks.",
+          url: SITE_URL + "/custom-index-builder",
+          applicationCategory: "FinanceApplication",
+        },
+      ],
+    };
+  }
+
+  // Position Sizing Calculator
+  if (pathname === "/position-sizing-calculator") {
+    return {
+      title: "Position Sizing Calculator — Free Trading Tool | TopTradingStrategy.com",
+      description: "Free position sizing calculator for day trading and swing trading. Calculate exactly how many shares to buy based on your account size, risk percentage, and stop loss distance.",
+      canonical: SITE_URL + "/position-sizing-calculator",
+      type: "website",
+      keywords: "position sizing calculator, trading calculator, how many shares to buy, risk per trade calculator, position size formula",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Position Sizing Calculator",
+          description: "Free position sizing calculator for traders.",
+          url: SITE_URL + "/position-sizing-calculator",
+          applicationCategory: "FinanceApplication",
+        },
+      ],
+    };
+  }
+
+  // Blog
+  if (pathname === "/blog") {
+    return {
+      title: "Trading Blog — Market Insights, Strategy Analysis & Education",
+      description: "Expert trading articles covering strategy analysis, backtesting methodology, trading psychology, and market insights.",
+      canonical: SITE_URL + "/blog",
+      type: "website",
+      keywords: "trading blog, trading strategy articles, day trading education, swing trading insights, backtesting articles",
+    };
+  }
+
+  // Blog posts
+  if (pathname.startsWith("/blog/")) {
+    return {
+      title: "Trading Insights — TopTradingStrategy.com Blog",
+      description: "Expert trading article from the TopTradingStrategy.com research team.",
+      canonical: SITE_URL + pathname,
+      type: "article",
+      keywords: "trading strategy, backtested trading, trading education",
+    };
+  }
+
+  // Privacy Policy
+  if (pathname === "/privacy-policy") {
+    return {
+      title: "Privacy Policy — TopTradingStrategy.com",
+      description: "Privacy policy for TopTradingStrategy.com.",
+      canonical: SITE_URL + "/privacy-policy",
+      type: "website",
+      keywords: "",
+      robots: "noindex, follow",
+    };
+  }
+
+  // Terms
+  if (pathname === "/terms") {
+    return {
+      title: "Terms of Service & Disclaimer — TopTradingStrategy.com",
+      description: "Terms of service and financial disclaimer for TopTradingStrategy.com.",
+      canonical: SITE_URL + "/terms",
+      type: "website",
+      keywords: "",
+      robots: "noindex, follow",
+    };
+  }
+
+  // About
+  if (pathname === "/about") {
+    return {
+      title: "About TopTradingStrategy.com — Our Mission, Methodology & Editorial Standards",
+      description: "TopTradingStrategy.com provides traders with proven, backtested trading strategies. Learn about our research methodology, editorial standards, and commitment to quantitative trading education.",
+      canonical: SITE_URL + "/about",
+      type: "website",
+      keywords: "about top trading strategy, trading education, backtested strategies, quantitative trading research",
+    };
+  }
+
+  // 404 fallback
+  return {
+    title: "404 — Page Not Found | TopTradingStrategy.com",
+    description: "The page you're looking for doesn't exist.",
+    canonical: SITE_URL + "/404",
+    type: "website",
+    keywords: "",
+    robots: "noindex, nofollow",
+  };
+}
