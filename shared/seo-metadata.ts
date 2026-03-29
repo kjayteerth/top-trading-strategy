@@ -399,7 +399,30 @@ export function getRouteMeta(pathname: string): RouteMeta {
     };
   }
 
-  // Blog posts
+  // Flagship blog post — custom index guide
+  if (pathname === "/blog/how-to-build-your-own-stock-market-index") {
+    return {
+      title: "How to Build Your Own Stock Market Index for Free — Step-by-Step Guide",
+      description: "Learn how to create your own custom stock market index for free. Compare your portfolio to the S&P 500, benchmark mutual funds, and analyze performance with our Custom Index Builder tool.",
+      canonical: SITE_URL + pathname,
+      type: "article",
+      keywords: "create your own stock market index, build custom stock index, custom index builder, compare portfolio to S&P 500, is my mutual fund beating the market, free tool to create custom stock index",
+      datePublished: "2026-03-29",
+      dateModified: "2026-03-29",
+      schema: [
+        { "@context": "https://schema.org", "@type": "Article", headline: "How to Build Your Own Stock Market Index for Free", author: ORG, publisher: ORG, datePublished: "2026-03-29", dateModified: "2026-03-29", mainEntityOfPage: SITE_URL + pathname },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
+          { "@type": "Question", name: "Can I create my own stock market index?", acceptedAnswer: { "@type": "Answer", text: "Yes. Our free Custom Index Builder lets you create one in about 60 seconds." } },
+          { "@type": "Question", name: "How do I compare my portfolio to the S&P 500?", acceptedAnswer: { "@type": "Answer", text: "Enter your holdings into the Custom Index Builder, select SPY as benchmark, and click Build Index." } },
+          { "@type": "Question", name: "Is my mutual fund outperforming the market?", acceptedAnswer: { "@type": "Answer", text: "Enter your fund's top holdings and compare against SPY. If the simple basket outperforms after fees, the manager isn't adding value." } },
+          { "@type": "Question", name: "What is a good Sharpe ratio?", acceptedAnswer: { "@type": "Answer", text: "Above 0.5 is acceptable, above 1.0 is good, above 1.5 is excellent. The S&P 500's long-term Sharpe is approximately 0.4-0.6." } },
+          { "@type": "Question", name: "How much does it cost to create a custom index?", acceptedAnswer: { "@type": "Answer", text: "Our Custom Index Builder is completely free. Professional platforms charge $89-$250+/month." } },
+        ]},
+      ],
+    };
+  }
+
+  // Blog posts — generic fallback
   if (pathname.startsWith("/blog/")) {
     return {
       title: "Trading Insights — TopTradingStrategy.com Blog",

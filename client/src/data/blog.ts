@@ -20,6 +20,227 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "how-to-build-your-own-stock-market-index",
+    title: "How to Build Your Own Stock Market Index: The Complete Free Guide (2026)",
+    metaTitle: "How to Build Your Own Stock Market Index for Free — Step-by-Step Guide with Custom Index Builder Tool",
+    metaDescription: "Learn how to create your own custom stock market index for free. Step-by-step tutorial with our Custom Index Builder tool. Compare your portfolio to the S&P 500, benchmark mutual funds, build weighted indices, and analyze performance with Sharpe ratio, max drawdown, and more.",
+    excerpt: "Ever wondered if your stock picks could beat the S&P 500? Or whether your mutual fund is actually outperforming a simple basket of stocks? Building your own stock market index used to require expensive software and a finance degree. Now it's free, instant, and takes about 60 seconds. Here's the complete guide.",
+    publishDate: "March 29, 2026",
+    updatedDate: "March 29, 2026",
+    author: "TopTradingStrategy.com Research Team",
+    readingTime: "18 min read",
+    category: "Tools & Tutorials",
+    keywords: "create your own stock market index, build custom stock index, custom index builder, how to make your own index fund, weighted stock index, equal weight index, market cap weighted index, portfolio benchmark comparison, compare portfolio to S&P 500, custom indexing vs ETF, direct indexing, portfolio performance tracker, index construction, how to create your own stock market index for free, is my mutual fund beating the market, how to compare my portfolio performance to S&P 500, how to benchmark your investment portfolio, free tool to create custom stock index, custom index vs buying ETF, build your own index fund, how to track custom portfolio performance",
+    relatedStrategies: ["rsi-2-mean-reversion", "volatility-contraction-pattern", "trend-following-200-day-sma", "bollinger-bands-mean-reversion", "internal-bar-strength", "gap-and-go", "monday-reversal", "overnight-swing-trading"],
+    sections: [
+      {
+        heading: "Why Every Investor Should Know How to Build a Custom Index",
+        content: "The S&P 500 returned 26.3% in 2024. Your mutual fund returned 18%. Was your fund manager underperforming — or was the comparison unfair because your fund holds different types of stocks? The only way to answer this question honestly is to build a custom index that reflects YOUR specific holdings and compare it against the right benchmark. Until recently, this required Bloomberg Terminal access ($24,000/year), expensive portfolio analytics software, or a quantitative finance background. We built the Custom Index Builder — a completely free tool on TopTradingStrategy.com — to put this power in every investor's hands. In this guide, you'll learn exactly how custom indices work, why they matter, and how to build one in about 60 seconds using our tool."
+      },
+      {
+        heading: "What Is a Custom Stock Market Index?",
+        content: "A stock market index is a measurement of the performance of a group of stocks. The S&P 500 tracks 500 large US companies. The Nasdaq 100 tracks 100 tech-heavy companies. The Dow Jones Industrial Average tracks 30 blue-chip companies. Each uses a specific formula to weight its components — and that weighting determines how the index performs. A custom stock market index is one that you design yourself. You choose which stocks to include, how much weight each stock gets, and what time period to analyze. Your custom index can contain 2 stocks or 20 stocks. It can be equally weighted (each stock has the same impact) or conviction-weighted (your highest-conviction picks get more weight). The key difference from buying an ETF is that you're not actually investing money — you're testing a hypothesis. You're asking: 'If I had built a portfolio with these stocks and these weights, how would it have performed compared to the market?'",
+        list: [
+          "The S&P 500 is market-cap weighted — Apple and Microsoft dominate because they're the largest companies",
+          "The Dow Jones is price-weighted — stocks with higher share prices have more influence",
+          "An equal-weight index gives each stock identical impact regardless of size",
+          "Your custom index can use any weighting scheme you choose — conviction-based, sector-balanced, or equal"
+        ]
+      },
+      {
+        heading: "7 Reasons to Build Your Own Stock Market Index",
+        content: "Building a custom index isn't just for quants and portfolio managers. Here are seven practical reasons why any investor — from beginner to professional — benefits from this skill.",
+        list: [
+          "Test an investment thesis before committing real money — 'Would a portfolio of AI stocks have beaten the S&P 500 over the last year?' Build the index and find out in 60 seconds instead of guessing.",
+          "Benchmark your mutual fund or ETF honestly — Is your fund manager earning their fees? Build a custom index from the fund's top holdings and compare it to SPY. If the simple index beats the fund, you're paying for underperformance.",
+          "Build sector-specific indices — Create an 'AI Revolution Index' (NVDA, AMD, MSFT, GOOGL, META), a 'Clean Energy Index' (ENPH, FSLR, SEDG, NEE), or a 'Dividend Aristocrats Index' and track how each sector performs relative to the broad market.",
+          "Create a 'Personal S&P' of stocks you believe in — Every investor has a mental watchlist. Turn yours into a formal index with weights and track it. Many investors discover their intuition is better (or worse) than they thought.",
+          "Compare active vs passive performance — Does your stock-picking outperform a simple index? Build an index of your actual holdings and compare against SPY. This is the most honest performance evaluation possible.",
+          "Learn how professional indices are constructed — By building your own, you develop intuition for how weighting schemes affect performance, how diversification reduces volatility, and why the S&P 500 is so hard to beat.",
+          "Explore direct indexing concepts for free — Direct indexing is a $350+ billion industry where advisors build custom indices for wealthy clients. Our tool lets anyone explore the same concepts at zero cost."
+        ]
+      },
+      {
+        heading: "Custom Indexing vs Buying an ETF: When Does Each Make Sense?",
+        content: "Custom indexing and ETF investing are complementary approaches, not competitors. An ETF (like SPY or QQQ) is a real investment vehicle — you buy shares and own the underlying stocks. A custom index is an analytical tool — you're modeling performance without committing capital. Use custom indexing when: you want to test a thesis before investing, you want to benchmark an existing portfolio, you want to explore different weighting schemes, or you want to understand how specific stocks contribute to (or detract from) overall performance. Use ETFs when: you've validated your thesis and want to actually invest, you want the simplicity of a single-ticker diversified portfolio, or when the custom index you'd build is already available as an ETF. The best workflow is: (1) build a custom index to test your idea, (2) analyze the results, (3) if the thesis holds, invest in the closest ETF — or build the individual stock portfolio yourself.",
+        list: [
+          "Custom index: Free, instant, no capital required — a hypothesis-testing tool",
+          "ETF: Real investment, charges an expense ratio (0.03%-0.75%), provides actual market exposure",
+          "Custom index advantage: Complete flexibility in stock selection and weighting",
+          "ETF advantage: Instant diversification, liquidity, dividend reinvestment, no rebalancing required"
+        ]
+      },
+      {
+        heading: "How Stock Indices Are Weighted — And Why It Matters",
+        content: "The weighting method you choose dramatically changes your index's performance. Understanding the four main approaches helps you make informed decisions when building your custom index.",
+        list: [
+          "Market-Cap Weighted: Each stock's weight is proportional to its total market value. Apple ($3T market cap) gets far more weight than a $50B company. This is how the S&P 500 works. Pro: reflects economic reality. Con: concentrates risk in the largest companies — the top 7 stocks in the S&P 500 account for ~30% of the index.",
+          "Equal Weighted: Every stock gets the same weight regardless of size. In a 10-stock index, each stock is 10%. Pro: true diversification, gives smaller companies equal voice. Con: requires regular rebalancing as prices change, and gives outsized weight to smaller, potentially riskier companies.",
+          "Price Weighted: Stocks with higher share prices have more influence. This is how the Dow Jones works — it's an outdated method because a stock's price is arbitrary (a $500 stock has more weight than a $50 stock regardless of company size). Not recommended for custom indices.",
+          "Conviction Weighted: You assign weights based on how strongly you believe in each stock. Your highest-conviction pick gets 30%, your next gets 25%, and so on. Pro: reflects your actual investment thesis. Con: concentrated risk in your top picks."
+        ]
+      },
+      {
+        heading: "Step 1: Define Your Investment Thesis",
+        content: "Every great custom index starts with a question. Before you touch the Custom Index Builder, write down exactly what you're trying to learn. The clearest investment theses are structured as 'Would [portfolio X] outperform [benchmark Y] over [time period Z]?' Here are examples of strong theses you can test immediately with our tool.",
+        list: [
+          "'Would the Magnificent 7 tech stocks (AAPL, MSFT, GOOGL, AMZN, NVDA, META, TSLA) have beaten the S&P 500 over the last 5 years?' — Tests whether tech concentration outperforms broad diversification.",
+          "'Does a 60% stocks / 40% bonds portfolio (VTI + BND) actually reduce volatility compared to 100% stocks?' — Tests the classic balanced portfolio theory.",
+          "'Would a portfolio of just 5 dividend aristocrats outperform the total market?' — Tests the dividend investing thesis.",
+          "'Is my mutual fund's top-10 holdings basket outperforming SPY?' — Tests whether your fund manager adds value beyond stock selection.",
+          "'Would equal-weighting the top 5 S&P 500 stocks outperform the market-cap-weighted S&P 500?' — Tests whether the concentration in mega-caps helps or hurts."
+        ]
+      },
+      {
+        heading: "Step 2: Select Your Stocks",
+        content: "With your thesis defined, choose the ticker symbols for your custom index. Our Custom Index Builder accepts any stock, ETF, or fund that trades on US exchanges and is tracked by Yahoo Finance — that's over 10,000 instruments. You need at least 2 tickers to build an index (otherwise it's just tracking a single stock, not an index). There's no upper limit, but 5-15 tickers is the sweet spot for most analyses. Too few stocks and your index is concentrated (one stock's bad day tanks the whole thing). Too many and you're essentially recreating an existing index with extra steps.",
+        list: [
+          "For sector indices: pick 3-7 representative stocks from the sector (e.g., NVDA, AMD, INTC, AVGO, QCOM for semiconductors)",
+          "For portfolio benchmarking: use your actual holdings or your fund's top 10 holdings (found on any fund's fact sheet or Morningstar page)",
+          "For thesis testing: pick the stocks that directly test your hypothesis — don't add 'nice to have' stocks that dilute the test",
+          "For diversification analysis: include stocks from different sectors, market caps, and geographies to see how mixing affects risk/return"
+        ]
+      },
+      {
+        heading: "Step 3: Assign Weights to Each Stock",
+        content: "Weights determine how much each stock influences your index's performance. They must sum to exactly 100%. The Custom Index Builder shows a green progress bar when your weights are valid and provides an 'Equalize weights' button for quick equal-weight allocation. The weighting choice is the most important decision in index construction. Consider: if you give NVDA 50% weight and AAPL 50%, a 10% drop in NVDA tanks your index by 5%. But if NVDA is only 10% of a 10-stock index, the same drop only costs you 1%. This is the fundamental tradeoff between conviction and diversification.",
+        list: [
+          "Equal weight: Click 'Equalize weights' in the tool — simplest approach, maximum diversification",
+          "Conviction-based: Give your highest-conviction picks 25-30%, lower-conviction picks 5-10%",
+          "Market-cap approximate: Look up each stock's market cap and weight proportionally (or just use one of our presets)",
+          "Risk-parity: Weight inversely to volatility — less volatile stocks get more weight. This is advanced but produces smoother equity curves."
+        ]
+      },
+      {
+        heading: "Step 4: Choose Your Time Period",
+        content: "The time period you analyze tells a completely different story depending on what happened in the market during that window. Our Custom Index Builder offers 1 month, 3 months, 6 months, 1 year, and 5 years. The right choice depends on your thesis. Short periods (1M-3M) show recent momentum but are dominated by noise and single events. Medium periods (6M-1Y) capture a meaningful market cycle but may miss the full picture. Long periods (5Y) include multiple market regimes — bull runs, corrections, and recoveries — giving the most robust assessment of your index's performance characteristics. The golden rule: always test across at least 1 year to capture enough data for the statistics (Sharpe ratio, max drawdown) to be meaningful. If your index looks great over 1 month but terrible over 1 year, the short-term result was likely luck."
+      },
+      {
+        heading: "Step 5: Select a Benchmark for Comparison",
+        content: "A custom index without a benchmark is just a line on a chart. The benchmark gives your results context and answers the real question: 'Did my stock picks add value compared to simply buying the market?' Our tool offers four benchmarks: SPY (S&P 500 — the gold standard for US large-cap), QQQ (Nasdaq 100 — best for tech-heavy indices), DIA (Dow Jones — 30 blue-chip stocks), and IWM (Russell 2000 — small-cap benchmark). Choose the benchmark that most closely matches what your index is trying to beat.",
+        list: [
+          "SPY (S&P 500): Use this as your default. It's the most widely used benchmark in the world and represents the 'market return' that 90% of active managers fail to beat.",
+          "QQQ (Nasdaq 100): Use this if your custom index is tech-heavy. Comparing a tech index to SPY is misleading because SPY is only ~30% tech.",
+          "DIA (Dow Jones): Use this if your index focuses on established blue-chip companies. The Dow tracks 30 large, mature businesses.",
+          "IWM (Russell 2000): Use this if your index contains small-cap stocks. Small-caps behave very differently from large-caps — IWM is the fair comparison."
+        ]
+      },
+      {
+        heading: "Step 6: Build Your Index with the Custom Index Builder Tool",
+        content: "Now for the hands-on part. Go to the Custom Index Builder at toptradingstrategy.com/custom-index-builder. Here's exactly how to use each feature of the tool. Enter a ticker symbol in the 'Enter ticker' input field and click '+ Add'. The tool validates the ticker against Yahoo Finance and shows the company name. Repeat for each stock in your index. Alternatively, click one of the Quick Presets in the sidebar (S&P 500 Top 5, Magnificent 7, Tech vs Finance, or Global Diversified) to auto-fill a predefined set. After adding tickers, adjust the weight for each stock using the number fields. Watch the green progress bar — it turns green when weights sum to exactly 100%. Click 'Equalize weights' to distribute evenly. Select your time period (1M to 5Y) from the button row. Choose a benchmark from the dropdown (SPY is pre-selected as the default). Click the blue 'Build Index' button. Within a few seconds, the chart renders showing your custom index (blue line) vs the benchmark (purple dashed line), both normalized to start at 100.",
+        list: [
+          "Pro tip: Use the chart navigation buttons (< - All + >) at the bottom of the chart to zoom in on specific periods or pan left/right to examine different time windows.",
+          "Pro tip: Click 'Save Index' to store your configuration in your browser — you can reload it later without re-entering all the tickers and weights.",
+          "Pro tip: Try building the same index with different weighting schemes (equal vs conviction) to see how weighting affects performance."
+        ]
+      },
+      {
+        heading: "Step 7: How to Read the Performance Chart",
+        content: "The chart shows two lines starting at 100 on the left and diverging over time. Here's how to interpret what you see. When your blue line is ABOVE the purple benchmark line, your custom index is outperforming the market. When it's below, you're underperforming. The vertical distance between the lines at any point tells you the magnitude of out/underperformance. Crossover points — where the lines cross — are especially interesting. They mark regime changes: maybe your index outperformed during a bull market but underperformed during a correction, or vice versa. These crossovers reveal whether your stock picks are offensive (good at capturing gains) or defensive (good at limiting losses). Pay attention to the shape of the lines too. A smooth upward curve indicates consistent returns with low volatility. A jagged line with sharp drops indicates high volatility. The best custom indices show smooth lines that consistently stay above the benchmark — but these are rare. More commonly, you'll see periods of outperformance and underperformance that tell a nuanced story."
+      },
+      {
+        heading: "Step 8: Understanding the Performance Statistics",
+        content: "Below the chart, the Custom Index Builder displays five key performance metrics for both your index and the benchmark. These numbers tell you everything about risk, return, and quality. Here's what each metric means and what constitutes a 'good' number.",
+        list: [
+          "Total Return (%): The overall gain or loss from start to end. If your index shows +25% and SPY shows +15%, your index outperformed by 10 percentage points. Simple but doesn't account for risk.",
+          "Annualized Return (%): Total return converted to a yearly rate. This normalizes across different time periods — a 50% return over 5 years (~8.4% annualized) is very different from 50% over 1 year. The S&P 500 averages about 10% annualized over long periods.",
+          "Max Drawdown (%): The worst peak-to-trough decline during the period. If your index reached 120 then dropped to 96 before recovering, the max drawdown is -20%. Lower (less negative) is better. Under -15% is good; under -10% is excellent. SPY's max drawdown during COVID was -34%.",
+          "Volatility (%): Annualized standard deviation of daily returns. Measures how much the index bounces around day-to-day. Lower volatility means smoother, more predictable performance. SPY's historical volatility is about 15-18%. Under 20% is moderate; over 25% is high.",
+          "Sharpe Ratio: The holy grail metric — risk-adjusted return. Calculated as annualized return divided by volatility. A Sharpe of 1.0 means you earned 1% of excess return per 1% of risk. Above 0.5 is acceptable, above 1.0 is good, above 1.5 is excellent, above 2.0 is exceptional. Warren Buffett's long-term Sharpe ratio is approximately 0.76."
+        ]
+      },
+      {
+        heading: "Example 1: Magnificent 7 vs the S&P 500",
+        content: "Let's build the 'Magnificent 7' index — the seven mega-cap tech stocks that have dominated market returns. In the Custom Index Builder, click the 'Magnificent 7' preset in the sidebar. It auto-fills AAPL, MSFT, NVDA, AMZN, GOOGL, META, and TSLA at roughly equal weights. Select '1Y' time period and 'SPY' as benchmark. Click 'Build Index.' The result shows whether the most-hyped stocks in the market actually justify their hype. Pay attention to the volatility comparison — the Magnificent 7 index will almost certainly show higher volatility than SPY because it's concentrated in 7 stocks versus 500. The question is whether the higher return compensates for the higher risk (check the Sharpe ratio). This is a perfect example of the concentration vs diversification tradeoff that every investor faces."
+      },
+      {
+        heading: "Example 2: Is My 60/40 Portfolio Actually Beating the Market?",
+        content: "The classic 60% stocks / 40% bonds portfolio has been the default recommendation from financial advisors for decades. But does it actually work? Build this index: add VTI (Vanguard Total Stock Market ETF) at 60% weight and BND (Vanguard Total Bond Market ETF) at 40% weight. Set the time period to 5Y and benchmark against SPY. The results will show you the real-world tradeoff: the 60/40 portfolio almost certainly has a lower total return than SPY (bonds drag on returns during bull markets) but also a lower max drawdown and lower volatility (bonds cushion during crashes). Whether this tradeoff is 'worth it' depends on your risk tolerance — but now you have the data to make an informed decision instead of trusting a rule of thumb."
+      },
+      {
+        heading: "Example 3: Tech vs Financials — Sector Rotation in Action",
+        content: "Click the 'Tech vs Finance' preset: 50% QQQ (Nasdaq 100) and 50% XLF (Financial Select Sector ETF). This index tells you what happens when you split your portfolio between the two largest sectors in the economy. Compare against SPY over 1Y. The result often surprises people: depending on the time period, this simple two-ETF split can outperform or underperform the S&P 500. During tech rallies, QQQ pulls the index up. During rate hikes, XLF benefits while QQQ suffers. The 50/50 blend creates a natural hedge. Try adjusting the weights — 70/30 tech-heavy vs 30/70 finance-heavy — to see how tilting toward one sector changes the risk/return profile."
+      },
+      {
+        heading: "Example 4: Global Diversification — Does It Actually Reduce Risk?",
+        content: "Click the 'Global Diversified' preset: 40% VTI (US stocks), 30% VXUS (International stocks), 30% BND (US bonds). This is the classic three-fund portfolio recommended by the Bogleheads community. Benchmark against SPY over 5Y. The results will show you the hard truth about international diversification: in recent years, US markets have dramatically outperformed international markets, so the 40% VTI / 30% VXUS / 30% BND portfolio has likely underperformed pure SPY. However, look at the max drawdown and volatility — the diversified portfolio should show lower risk metrics. This is the diversification paradox: it often feels like it's costing you returns, but it's actually providing insurance against the next crisis where US markets might not be the winner."
+      },
+      {
+        heading: "Is My Mutual Fund Beating the Market? Here's How to Find Out",
+        content: "This is one of the most powerful applications of the Custom Index Builder. If you own a mutual fund, you can test whether it's adding value or just charging you fees for market returns. Here's how: Go to your mutual fund's fact sheet (available on the fund company's website or on Morningstar.com). Find the 'Top 10 Holdings' section — it lists the fund's largest positions and their approximate weights. Enter these holdings into the Custom Index Builder with their approximate weights. If the top 10 holdings account for 60% of the fund, scale the weights to sum to 100% (or add a broad ETF like VTI for the remaining 40%). Build the index and compare against SPY. If your simple recreation of the fund's top holdings outperforms the actual fund's returns (which you can find in the fund's performance section), the fund manager is actually destroying value through their remaining positions, trading costs, and fees. This is not uncommon — research shows that approximately 90% of actively managed funds underperform their benchmark after fees over 15-year periods."
+      },
+      {
+        heading: "What Is Direct Indexing? The Professional Approach Explained Simply",
+        content: "Direct indexing is a $350+ billion industry where wealth managers build customized index portfolios for high-net-worth clients. Instead of buying an S&P 500 ETF, the advisor purchases the individual 500 stocks in the client's account, then customizes the portfolio by excluding certain companies (ESG screening), overweighting preferred sectors, or implementing tax-loss harvesting by selling individual losing positions to offset gains. The minimum investment for direct indexing services is typically $100,000-$250,000 at firms like Schwab, Fidelity, and Vanguard. Annual fees range from 0.25% to 0.40%. Our Custom Index Builder democratizes the analytical portion of direct indexing — the ability to build, visualize, and analyze custom weighted indices — for completely free. You can't execute trades through our tool (it's an analysis tool, not a brokerage), but you can do all the research that informs your investment decisions."
+      },
+      {
+        heading: "5 Common Mistakes When Building Custom Indices (And How to Avoid Them)",
+        content: "Building custom indices is straightforward, but there are pitfalls that can lead to misleading conclusions. Avoid these mistakes to get honest, actionable results.",
+        list: [
+          "Survivorship bias: Only including stocks that exist today ignores companies that went bankrupt or were delisted. If you build a '2020 tech index' using today's winners, you're biasing toward stocks that survived — your results will be unrealistically optimistic.",
+          "Over-concentration: Putting 50%+ of your index in a single stock defeats the purpose of building an index. Even if you're highly convicted, keep your maximum position to 30% or less. Concentration amplifies both gains AND losses.",
+          "Too-short time periods: A 1-month result is noise, not signal. Always test over at least 1 year, and preferably 3-5 years, to capture different market conditions. A strategy that works in a bull market may fail in a correction.",
+          "Ignoring the benchmark: An index that returned 20% sounds great — until you realize SPY returned 25% in the same period. Always compare against a relevant benchmark. Raw returns without context are meaningless.",
+          "Confusing the model with reality: Your custom index assumes you could have bought at exact closing prices with zero transaction costs. Real-world implementation involves commissions, slippage, bid-ask spreads, and the psychological difficulty of actually executing the trades."
+        ]
+      },
+      {
+        heading: "What to Do With Your Custom Index Results",
+        content: "You've built your index, analyzed the chart, and studied the statistics. Now what? Here are concrete next steps based on what your results show.",
+        list: [
+          "If your custom index outperforms the benchmark with a higher Sharpe ratio: Your thesis has merit. Consider actually building this portfolio. Start with paper trading or a small position to verify real-world execution matches backtested results.",
+          "If your custom index outperforms but with much higher volatility: The extra return may not be worth the extra risk. Consider reducing concentration or adding defensive positions (bonds, low-volatility stocks) to smooth the equity curve.",
+          "If your custom index underperforms the benchmark: The hardest but most valuable outcome. Your thesis didn't hold up against the data. Consider buying SPY instead of picking individual stocks — or adjust your thesis and test again.",
+          "If your mutual fund's top holdings outperform the fund itself: Your fund manager may be destroying value. Consider switching to a low-cost index ETF — you'll likely get better performance with lower fees.",
+          "If you want to take action: Use our Position Sizing Calculator to determine how much of each stock to buy based on your account size and risk tolerance. Use our Strategy Quiz to find backtested strategies for timing your entries and exits."
+        ]
+      },
+      {
+        heading: "Free vs Paid Custom Index Building Tools: How We Compare",
+        content: "Several platforms offer custom index building capabilities, but most are either expensive, limited, or aimed at financial advisors rather than individual investors. Here's how the landscape looks and where our Custom Index Builder fits.",
+        list: [
+          "TopTradingStrategy.com Custom Index Builder: Completely free. No account required. Instant results. Real Yahoo Finance data. Performance statistics including Sharpe ratio and max drawdown. TradingView-powered charts. Save/load indices. Best for: individual investors who want quick, free analysis.",
+          "Index One (indexone.io): Professional-grade platform for custom index construction. Aimed at asset managers and ETF issuers. Pricing not publicly listed (enterprise sales). Best for: institutions creating investable index products.",
+          "Optuma: Advanced charting and analysis software with custom index features. Starts at $89/month. Best for: professional technical analysts who need in-depth charting.",
+          "Interactive Brokers Custom Indexing: Available to IBKR clients. Allows actual investment in custom indices through fractional shares. Requires a brokerage account with minimum deposits. Best for: active investors who want to invest in their custom index, not just analyze it.",
+          "Schwab Direct Indexing: Minimum $100,000 investment. 0.40% annual fee. Full-service custom indexing with tax-loss harvesting. Best for: high-net-worth investors who want hands-off management.",
+          "Portfolio Visualizer (portfoliovisualizer.com): Free basic version with portfolio backtesting. Limited to preset allocations and monthly data. Best for: quick portfolio comparisons with less granularity than our tool."
+        ]
+      },
+      {
+        heading: "Recommended Books on Index Investing and Portfolio Construction",
+        content: "If building your own index sparked your interest in how markets work and how portfolios should be constructed, these books provide the foundational knowledge that professional investors rely on. Each has shaped how millions of people think about investing.",
+        list: [
+          "'The Little Book of Common Sense Investing' by John C. Bogle — The definitive case for index investing from the founder of Vanguard. Bogle argues that low-cost index funds beat the vast majority of actively managed funds over time. The single most influential investing book of the last 50 years.",
+          "'A Random Walk Down Wall Street' by Burton G. Malkiel — The classic academic guide to why stock prices are unpredictable and why passive investing outperforms active management. Updated regularly with new data. Essential reading for understanding market efficiency.",
+          "'The Bogleheads' Guide to the Three-Fund Portfolio' by Taylor Larimore — A practical guide to building a diversified portfolio with just three index funds (US stocks, international stocks, bonds). The simplest actionable investment strategy backed by decades of data.",
+          "'Stocks for the Long Run' by Jeremy J. Siegel — Comprehensive historical analysis of stock market returns over 200+ years. Siegel demonstrates that equities outperform every other asset class over long periods. The data backbone that supports equity-heavy portfolios.",
+          "'A Wealth of Common Sense' by Ben Carlson — A modern, readable guide to investment simplicity. Carlson argues against complexity and in favor of straightforward, evidence-based portfolio construction. Particularly relevant for investors building custom indices for the first time."
+        ]
+      },
+      {
+        heading: "Frequently Asked Questions About Building Custom Stock Indices",
+        content: "Here are answers to the most common questions investors ask about custom index construction, benchmarking, and portfolio analysis. Each answer is designed to give you a clear, actionable understanding.",
+        list: [
+          "Can I create my own stock market index? — Yes. A stock market index is simply a weighted basket of stocks tracked over time. You don't need any special license, software, or approval. Our free Custom Index Builder at toptradingstrategy.com/custom-index-builder lets you create one in about 60 seconds by selecting tickers, assigning weights, and clicking 'Build Index.'",
+          "How do you build a custom index? — Choose the stocks you want to include, assign each a percentage weight (summing to 100%), select a time period, and calculate the weighted daily returns. Our tool automates all the math — you just pick the stocks and weights.",
+          "What is the easiest way to create a stock index? — Use our Custom Index Builder. Enter tickers, click 'Equalize weights' for equal weighting, select a time period, and click 'Build Index.' The entire process takes about 60 seconds. No coding, no spreadsheets, no fees.",
+          "How do I compare my portfolio to the S&P 500? — Enter your portfolio's holdings and their approximate weights into the Custom Index Builder. Select 'SPY' as the benchmark and choose your time period. The resulting chart shows your portfolio's performance (blue line) versus the S&P 500 (purple line), with statistics for both.",
+          "Is my mutual fund outperforming the market? — Look up your mutual fund's top 10 holdings on its fact sheet or Morningstar.com. Enter those holdings into the Custom Index Builder with their approximate weights. Compare against SPY. If the simple holdings basket outperforms the actual fund (after fees), your fund manager isn't adding value.",
+          "What is direct indexing vs custom indexing? — Direct indexing is a professional investment service where an advisor buys individual index stocks in your account for tax optimization and customization (minimum $100K+). Custom indexing (what our tool does) is the analytical process of building and testing hypothetical indices. Same concept, different applications.",
+          "How are stock indices weighted? — The four main methods: market-cap weighted (S&P 500 — larger companies get more weight), equal weighted (every stock gets identical weight), price weighted (Dow Jones — higher-priced stocks get more weight), and fundamentally weighted (based on revenue, earnings, or dividends). Our tool lets you use any custom weighting scheme.",
+          "What is a good Sharpe ratio for a portfolio? — A Sharpe ratio above 0.5 is acceptable, above 1.0 is good, above 1.5 is excellent, and above 2.0 is exceptional. For context, the S&P 500's long-term Sharpe ratio is approximately 0.4-0.6, and Warren Buffett's is approximately 0.76. If your custom index achieves a Sharpe above 1.0, you've built something meaningfully risk-efficient.",
+          "How much does it cost to create a custom index? — With our Custom Index Builder, it's completely free. No account, no subscription, no hidden fees. Professional platforms charge $89-$250+/month, and direct indexing services charge 0.25%-0.40% annually on invested assets with $100K+ minimums.",
+          "Can retail investors create their own index? — Absolutely. While you can't create an 'official' index (like the S&P 500, which is maintained by S&P Global), you can build, track, and analyze your own custom index using free tools like ours. Many professional investors started exactly this way."
+        ]
+      },
+      {
+        heading: "Start Building Your Custom Index Now",
+        content: "You now have everything you need to build, analyze, and interpret your own custom stock market index. Whether you're testing an investment thesis, benchmarking your mutual fund, or exploring how different sectors perform relative to the market, the Custom Index Builder puts institutional-grade analytics in your hands — completely free. Go to toptradingstrategy.com/custom-index-builder and build your first index in 60 seconds. Try one of the presets (Magnificent 7 or Global Diversified) to see the tool in action, then build your own with the stocks and weights that match your investment questions. If you want to take the next step and implement actual trading strategies based on your analysis, explore our collection of 8 proven, backtested trading strategies — each with complete entry/exit rules, Pine Script code, and performance data."
+      }
+    ]
+  },
+  {
     slug: "mean-reversion-vs-trend-following",
     title: "Mean Reversion vs Trend Following: Which Approach Is More Profitable?",
     metaTitle: "Mean Reversion vs Trend Following — Which Trading Approach Wins? (Data Analysis)",

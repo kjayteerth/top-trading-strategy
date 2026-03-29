@@ -59,6 +59,10 @@ export default function Navigation() {
               Find Your Strategy
             </Link>
 
+            <Link href="/custom-index-builder" className={`px-3 py-2 rounded-lg text-sm font-medium transition ${isActive("/custom-index-builder") ? "text-blue-400 bg-blue-500/10" : "text-cyan-400 hover:text-white hover:bg-slate-800"}`}>
+              Build Your Index
+            </Link>
+
             {/* Resources Dropdown */}
             <div className="relative" onMouseEnter={() => setResourcesOpen(true)} onMouseLeave={() => setResourcesOpen(false)}>
               <button className={`px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-1 ${["/trading-strategy-vs-setup", "/best-trading-journal", "/backtest-results", "/glossary", "/how-to-backtest", "/about"].includes(location) ? "text-blue-400 bg-blue-500/10" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}>
@@ -78,9 +82,6 @@ export default function Navigation() {
                   </Link>
                   <Link href="/position-sizing-calculator" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
                     Position Sizing Calculator
-                  </Link>
-                  <Link href="/custom-index-builder" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
-                    Custom Index Builder
                   </Link>
                   <Link href="/blog" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
                     Blog
@@ -124,6 +125,9 @@ export default function Navigation() {
             <Link href="/strategy-quiz" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-lg text-sm font-medium text-cyan-400 hover:text-white hover:bg-slate-800">
               Find Your Strategy (Quiz)
             </Link>
+            <Link href="/custom-index-builder" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-lg text-sm font-medium text-cyan-400 hover:text-white hover:bg-slate-800">
+              Build Your Index
+            </Link>
             <div className="px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">Resources</div>
             <Link href="/top-traders" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
               Top Traders
@@ -139,9 +143,6 @@ export default function Navigation() {
             </Link>
             <Link href="/position-sizing-calculator" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
               Position Sizing Calculator
-            </Link>
-            <Link href="/custom-index-builder" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
-              Custom Index Builder
             </Link>
             <Link href="/blog" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
               Blog
