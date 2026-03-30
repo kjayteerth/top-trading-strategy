@@ -73,9 +73,16 @@ export default function PositionSizingCalculator() {
               <Calculator className="w-9 h-9 text-blue-400" />
               Position Sizing Calculator
             </h1>
-            <p className="text-slate-300 mb-8 max-w-2xl">
+            <p className="text-slate-300 mb-6 max-w-2xl">
               Calculate the exact number of shares to trade based on your account size and risk tolerance. Proper <strong>position sizing</strong> is the single most important risk management technique — it ensures no single trade can cause catastrophic damage to your account.
             </p>
+
+            <img
+              src="/images/tools/position-calculator-og.jpg"
+              alt="Position sizing calculator showing trade parameters, share quantity calculation, and risk-reward ratio analysis"
+              loading="eager"
+              className="w-full rounded-xl mb-8 border border-slate-700/50 max-h-[250px] object-cover"
+            />
 
             {/* Input Fields */}
             <Card className="bg-slate-800/50 border-slate-700/50 mb-6">

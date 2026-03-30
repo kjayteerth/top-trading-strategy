@@ -315,9 +315,16 @@ export default function CustomIndexBuilder() {
               <BarChart3 className="w-9 h-9 text-blue-400 flex-shrink-0" />
               Custom Index Builder
             </h1>
-            <p className="text-slate-300 mb-8 max-w-2xl">
+            <p className="text-slate-300 mb-6 max-w-2xl">
               Create your own <strong>weighted stock index</strong> from any combination of tickers. Visualize performance over time and compare against benchmarks like SPY. Powered by real market data.
             </p>
+
+            <img
+              src="/images/tools/custom-index-builder-og.jpg"
+              alt="Custom Index Builder tool showing a weighted stock index performance chart compared against the S&P 500 benchmark"
+              loading="eager"
+              className="w-full rounded-xl mb-8 border border-slate-700/50 max-h-[250px] object-cover"
+            />
 
             {/* Ticker Input */}
             <Card className="bg-slate-800/50 border-slate-700/50 mb-4">

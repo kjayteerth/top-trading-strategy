@@ -50,7 +50,8 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 rounded-xl p-8 border border-blue-500/20">
+            <div className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 rounded-xl p-8 border border-blue-500/20 relative overflow-hidden">
+              <img src="/images/hero-trading-dashboard.jpg" alt="Professional trading dashboard showing stock charts, technical indicators, and market data on a dark-themed interface" loading="eager" className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" />
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <Zap className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />

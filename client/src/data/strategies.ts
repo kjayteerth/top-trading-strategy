@@ -30,6 +30,7 @@ export interface Strategy {
   relatedStrategies: string[]; // slugs
   metaTitle: string;
   metaDescription: string;
+  coverImage?: { src: string; alt: string };
 }
 
 export const strategies: Strategy[] = [
@@ -138,7 +139,8 @@ export const strategies: Strategy[] = [
     ],
     relatedStrategies: ["internal-bar-strength", "bollinger-bands-mean-reversion", "monday-reversal"],
     metaTitle: "RSI(2) Mean Reversion Strategy — 75%+ Win Rate Backtested Trading System",
-    metaDescription: "Learn the RSI(2) mean reversion trading strategy by Larry Connors. Backtested over 10+ years with 75-79% win rate. Complete entry/exit rules, Pine Script code, and risk management guide."
+    metaDescription: "Learn the RSI(2) mean reversion trading strategy by Larry Connors. Backtested over 10+ years with 75-79% win rate. Complete entry/exit rules, Pine Script code, and risk management guide.",
+    coverImage: { src: "/images/strategies/rsi-mean-reversion.jpg", alt: "RSI(2) mean reversion trading strategy chart showing oversold RSI readings and price bounces on a dark-themed stock chart" }
   },
   {
     id: 2,
@@ -241,7 +243,8 @@ export const strategies: Strategy[] = [
     ],
     relatedStrategies: ["trend-following-200-day-sma", "gap-and-go"],
     metaTitle: "VCP Trading Strategy by Mark Minervini — Volatility Contraction Pattern Guide",
-    metaDescription: "Master the Volatility Contraction Pattern (VCP) by Mark Minervini. 65-75% win rate with 20-35% average gains. Complete breakout trading rules, pattern examples, and position sizing guide."
+    metaDescription: "Master the Volatility Contraction Pattern (VCP) by Mark Minervini. 65-75% win rate with 20-35% average gains. Complete breakout trading rules, pattern examples, and position sizing guide.",
+    coverImage: { src: "/images/strategies/vcp-pattern.jpg", alt: "Volatility Contraction Pattern (VCP) chart showing progressive tightening of price consolidations before a breakout" }
   },
   {
     id: 3,
@@ -519,7 +522,8 @@ export const strategies: Strategy[] = [
     ],
     relatedStrategies: ["rsi-2-mean-reversion", "internal-bar-strength", "monday-reversal"],
     metaTitle: "Bollinger Bands Mean Reversion Strategy — Complete Trading Guide",
-    metaDescription: "Master the Bollinger Bands mean reversion trading strategy. 60-70% win rate with detailed entry/exit rules, optimal settings, and backtested results across stocks, ETFs, and forex."
+    metaDescription: "Master the Bollinger Bands mean reversion trading strategy. 60-70% win rate with detailed entry/exit rules, optimal settings, and backtested results across stocks, ETFs, and forex.",
+    coverImage: { src: "/images/strategies/bollinger-bands.jpg", alt: "Bollinger Bands indicator on a stock chart showing upper and lower bands with mean reversion buy signals at the lower band" }
   },
   {
     id: 6,

@@ -60,6 +60,16 @@ export default function StrategyPage() {
             Developed by <strong>{strategy.creator}</strong> &mdash; {strategy.description}
           </p>
 
+          {/* Cover Image */}
+          {strategy.coverImage && (
+            <img
+              src={strategy.coverImage.src}
+              alt={strategy.coverImage.alt}
+              loading="eager"
+              className="w-full rounded-xl mb-6 border border-slate-700/50 max-h-[300px] object-cover"
+            />
+          )}
+
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             {[

@@ -15,6 +15,7 @@ export interface BlogPost {
     heading: string;
     content: string;
     list?: string[];
+    image?: { src: string; alt: string };
   }[];
 }
 
@@ -39,6 +40,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "What Is a Custom Stock Market Index?",
+        image: { src: "/images/blog/custom-index-concept.jpg", alt: "Visualization of a custom stock market index showing portfolio allocation and weighted stock components" },
         content: "A stock market index is a measurement of the performance of a group of stocks. The S&P 500 tracks 500 large US companies. The Nasdaq 100 tracks 100 tech-heavy companies. The Dow Jones Industrial Average tracks 30 blue-chip companies. Each uses a specific formula to weight its components — and that weighting determines how the index performs. A custom stock market index is one that you design yourself. You choose which stocks to include, how much weight each stock gets, and what time period to analyze. Your custom index can contain 2 stocks or 20 stocks. It can be equally weighted (each stock has the same impact) or conviction-weighted (your highest-conviction picks get more weight). The key difference from buying an ETF is that you're not actually investing money — you're testing a hypothesis. You're asking: 'If I had built a portfolio with these stocks and these weights, how would it have performed compared to the market?'",
         list: [
           "The S&P 500 is market-cap weighted — Apple and Microsoft dominate because they're the largest companies",
@@ -72,6 +74,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "How Stock Indices Are Weighted — And Why It Matters",
+        image: { src: "/images/blog/index-weighting-methods.jpg", alt: "Comparison chart showing equal-weight versus market-cap-weight index construction methods and their impact on portfolio performance" },
         content: "The weighting method you choose dramatically changes your index's performance. Understanding the four main approaches helps you make informed decisions when building your custom index.",
         list: [
           "Market-Cap Weighted: Each stock's weight is proportional to its total market value. Apple ($3T market cap) gets far more weight than a $50B company. This is how the S&P 500 works. Pro: reflects economic reality. Con: concentrates risk in the largest companies — the top 7 stocks in the S&P 500 account for ~30% of the index.",
@@ -117,6 +120,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Step 5: Select a Benchmark for Comparison",
+        image: { src: "/images/blog/benchmark-comparison-chart.jpg", alt: "Dual-line performance chart comparing a custom stock index against the S&P 500 benchmark over a one-year period" },
         content: "A custom index without a benchmark is just a line on a chart. The benchmark gives your results context and answers the real question: 'Did my stock picks add value compared to simply buying the market?' Our tool offers four benchmarks: SPY (S&P 500 — the gold standard for US large-cap), QQQ (Nasdaq 100 — best for tech-heavy indices), DIA (Dow Jones — 30 blue-chip stocks), and IWM (Russell 2000 — small-cap benchmark). Choose the benchmark that most closely matches what your index is trying to beat.",
         list: [
           "SPY (S&P 500): Use this as your default. It's the most widely used benchmark in the world and represents the 'market return' that 90% of active managers fail to beat.",
@@ -167,6 +171,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Is My Mutual Fund Beating the Market? Here's How to Find Out",
+        image: { src: "/images/blog/mutual-fund-performance.jpg", alt: "Financial performance report showing mutual fund returns compared against market benchmark indices" },
         content: "This is one of the most powerful applications of the Custom Index Builder. If you own a mutual fund, you can test whether it's adding value or just charging you fees for market returns. Here's how: Go to your mutual fund's fact sheet (available on the fund company's website or on Morningstar.com). Find the 'Top 10 Holdings' section — it lists the fund's largest positions and their approximate weights. Enter these holdings into the Custom Index Builder with their approximate weights. If the top 10 holdings account for 60% of the fund, scale the weights to sum to 100% (or add a broad ETF like VTI for the remaining 40%). Build the index and compare against SPY. If your simple recreation of the fund's top holdings outperforms the actual fund's returns (which you can find in the fund's performance section), the fund manager is actually destroying value through their remaining positions, trading costs, and fees. This is not uncommon — research shows that approximately 90% of actively managed funds underperform their benchmark after fees over 15-year periods."
       },
       {
@@ -209,6 +214,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Recommended Books on Index Investing and Portfolio Construction",
+        image: { src: "/images/blog/index-investing-books.jpg", alt: "Collection of essential index investing and portfolio construction books including works by John Bogle and Burton Malkiel" },
         content: "If building your own index sparked your interest in how markets work and how portfolios should be constructed, these books provide the foundational knowledge that professional investors rely on. Each has shaped how millions of people think about investing.",
         list: [
           "'The Little Book of Common Sense Investing' by John C. Bogle — The definitive case for index investing from the founder of Vanguard. Bogle argues that low-cost index funds beat the vast majority of actively managed funds over time. The single most influential investing book of the last 50 years.",

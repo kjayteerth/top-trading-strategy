@@ -62,6 +62,14 @@ export default function BlogPost() {
             {post.sections.map((section, i) => (
               <section key={i}>
                 <h2 className="text-xl font-bold text-white mb-3">{section.heading}</h2>
+                {section.image && (
+                  <img
+                    src={section.image.src}
+                    alt={section.image.alt}
+                    loading="lazy"
+                    className="w-full rounded-lg mb-4 border border-slate-700/50"
+                  />
+                )}
                 <p className="text-slate-300 leading-relaxed mb-3">{section.content}</p>
                 {section.list && (
                   <ul className="space-y-2 ml-1">
