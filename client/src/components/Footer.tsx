@@ -30,6 +30,7 @@ export default function Footer() {
               <li><Link href="/custom-index-builder" className="hover:text-blue-400 transition inline-block py-1.5">Custom Index Builder</Link></li>
               <li><Link href="/market-dashboard" className="hover:text-blue-400 transition inline-block py-1.5">Market Dashboard</Link></li>
               <li><Link href="/market-scanner" className="hover:text-blue-400 transition inline-block py-1.5">Daily Market Scanner</Link></li>
+              <li><Link href="/stock-screener" className="hover:text-blue-400 transition inline-block py-1.5">Stock Screener</Link></li>
               <li><Link href="/top-traders" className="hover:text-blue-400 transition inline-block py-1.5">Top Traders</Link></li>
             </ul>
           </div>

@@ -78,6 +78,9 @@ export default function Navigation() {
                   <Link href="/market-scanner" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
                     Daily Market Scanner
                   </Link>
+                  <Link href="/stock-screener" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
+                    Stock Screener
+                  </Link>
                   <Link href="/glossary" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
                     Trading Glossary A-Z
                   </Link>
@@ -144,6 +147,9 @@ export default function Navigation() {
             </Link>
             <Link href="/market-scanner" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
               Daily Market Scanner
+            </Link>
+            <Link href="/stock-screener" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
+              Stock Screener
             </Link>
             <Link href="/glossary" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
               Trading Glossary A-Z

@@ -346,6 +346,27 @@ export function getRouteMeta(pathname: string): RouteMeta {
     };
   }
 
+  // Stock Screener
+  if (pathname === "/stock-screener") {
+    return {
+      title: "Free Stock Screener — Filter S&P 100 by RSI, Bollinger Bands, IBS & More",
+      description: "Free technical stock screener for S&P 100 stocks. Filter by RSI(2), Bollinger Bands, IBS, price, daily change, and 200-day SMA. Sortable results with real market data.",
+      canonical: SITE_URL + "/stock-screener",
+      type: "website",
+      keywords: "free stock screener, stock screener RSI, oversold stocks screener, technical analysis screener, S&P 100 stock filter, mean reversion stock screener, Bollinger Bands screener",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Stock Screener",
+          description: "Free technical stock screener for S&P 100 with RSI, BB, IBS, and SMA filters.",
+          url: SITE_URL + "/stock-screener",
+          applicationCategory: "FinanceApplication",
+        },
+      ],
+    };
+  }
+
   // Market Scanner
   if (pathname === "/market-scanner") {
     return {

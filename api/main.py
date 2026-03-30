@@ -399,6 +399,196 @@ async def market_scanner():
     return response
 
 
+# ---------- Stock Screener ----------
+
+# Cache for full indicator data: { "YYYY-MM-DD": list[dict] }
+_screener_cache: dict = {}
+
+
+@app.get("/api/screener")
+async def stock_screener(
+    rsi2_min: Optional[float] = None,
+    rsi2_max: Optional[float] = None,
+    above_sma200: Optional[bool] = None,
+    ibs_max: Optional[float] = None,
+    ibs_min: Optional[float] = None,
+    bb_position: Optional[str] = None,  # "below_lower", "inside", "above_upper"
+    min_price: Optional[float] = None,
+    max_price: Optional[float] = None,
+    change_min: Optional[float] = None,
+    change_max: Optional[float] = None,
+    sort_by: str = "symbol",
+    sort_dir: str = "asc",
+):
+    """Screen S&P 100 stocks by technical indicators with flexible filters."""
+    import time
+    start_time = time.time()
+
+    today = datetime.now().strftime("%Y-%m-%d")
+
+    # Check cache for pre-computed indicator data
+    if today not in _screener_cache:
+        # Compute all indicators for all stocks
+        start_date = (datetime.now() - timedelta(days=400)).strftime("%Y-%m-%d")
+
+        try:
+            data = yf.download(
+                SP100_TICKERS,
+                start=start_date,
+                end=None,
+                auto_adjust=True,
+                progress=False,
+                threads=True,
+            )
+        except Exception as e:
+            raise HTTPException(status_code=502, detail=f"Failed to fetch market data: {str(e)}")
+
+        if data.empty:
+            raise HTTPException(status_code=404, detail="No market data returned")
+
+        close = data["Close"]
+        high = data["High"]
+        low = data["Low"]
+        volume = data["Volume"]
+
+        all_stocks = []
+
+        for sym in SP100_TICKERS:
+            try:
+                if sym not in close.columns:
+                    continue
+
+                c = close[sym].dropna()
+                h = high[sym].dropna()
+                l = low[sym].dropna()
+                v = volume[sym].dropna()
+
+                if len(c) < 201:
+                    continue
+
+                price = round(float(c.iloc[-1]), 2)
+                prev_price = float(c.iloc[-2])
+                change_pct = round((price / prev_price - 1) * 100, 2)
+
+                # RSI(2)
+                rsi = compute_rsi(c, 2)
+                rsi2_val = round(float(rsi.iloc[-1]), 1) if not np.isnan(rsi.iloc[-1]) else None
+
+                # RSI(14)
+                rsi14 = compute_rsi(c, 14)
+                rsi14_val = round(float(rsi14.iloc[-1]), 1) if not np.isnan(rsi14.iloc[-1]) else None
+
+                # SMA(200)
+                sma200_val = round(float(c.rolling(200).mean().iloc[-1]), 2)
+                is_above_sma200 = price > sma200_val
+
+                # IBS
+                ibs_series = compute_ibs(h, l, c)
+                ibs_val = round(float(ibs_series.iloc[-1]), 3) if not np.isnan(ibs_series.iloc[-1]) else None
+
+                # Bollinger Bands
+                sma20 = c.rolling(20).mean()
+                std20 = c.rolling(20).std()
+                bb_lower_val = round(float((sma20 - 2 * std20).iloc[-1]), 2)
+                bb_middle_val = round(float(sma20.iloc[-1]), 2)
+                bb_upper_val = round(float((sma20 + 2 * std20).iloc[-1]), 2)
+
+                if price < bb_lower_val:
+                    bb_pos = "below_lower"
+                elif price > bb_upper_val:
+                    bb_pos = "above_upper"
+                else:
+                    bb_pos = "inside"
+
+                # Volume ratio (today vs 20-day avg)
+                vol_avg = float(v.rolling(20).mean().iloc[-1])
+                vol_ratio = round(float(v.iloc[-1]) / vol_avg, 2) if vol_avg > 0 else 1.0
+
+                all_stocks.append({
+                    "symbol": sym,
+                    "name": sym,  # ticker as name fallback
+                    "price": price,
+                    "change_pct": change_pct,
+                    "rsi2": rsi2_val,
+                    "rsi14": rsi14_val,
+                    "sma200": sma200_val,
+                    "above_sma200": is_above_sma200,
+                    "ibs": ibs_val,
+                    "bb_lower": bb_lower_val,
+                    "bb_middle": bb_middle_val,
+                    "bb_upper": bb_upper_val,
+                    "bb_position": bb_pos,
+                    "volume_ratio": vol_ratio,
+                })
+
+            except Exception:
+                continue
+
+        # Cache
+        _screener_cache.clear()
+        _screener_cache[today] = all_stocks
+
+    # Start with cached data
+    results = list(_screener_cache[today])
+
+    # Apply filters
+    filters_applied = {}
+
+    if rsi2_max is not None:
+        results = [s for s in results if s["rsi2"] is not None and s["rsi2"] <= rsi2_max]
+        filters_applied["rsi2_max"] = rsi2_max
+    if rsi2_min is not None:
+        results = [s for s in results if s["rsi2"] is not None and s["rsi2"] >= rsi2_min]
+        filters_applied["rsi2_min"] = rsi2_min
+    if above_sma200 is not None:
+        results = [s for s in results if s["above_sma200"] == above_sma200]
+        filters_applied["above_sma200"] = above_sma200
+    if ibs_max is not None:
+        results = [s for s in results if s["ibs"] is not None and s["ibs"] <= ibs_max]
+        filters_applied["ibs_max"] = ibs_max
+    if ibs_min is not None:
+        results = [s for s in results if s["ibs"] is not None and s["ibs"] >= ibs_min]
+        filters_applied["ibs_min"] = ibs_min
+    if bb_position is not None:
+        results = [s for s in results if s["bb_position"] == bb_position]
+        filters_applied["bb_position"] = bb_position
+    if min_price is not None:
+        results = [s for s in results if s["price"] >= min_price]
+        filters_applied["min_price"] = min_price
+    if max_price is not None:
+        results = [s for s in results if s["price"] <= max_price]
+        filters_applied["max_price"] = max_price
+    if change_min is not None:
+        results = [s for s in results if s["change_pct"] >= change_min]
+        filters_applied["change_min"] = change_min
+    if change_max is not None:
+        results = [s for s in results if s["change_pct"] <= change_max]
+        filters_applied["change_max"] = change_max
+
+    # Sort
+    sort_key = sort_by if sort_by in ("rsi2", "rsi14", "ibs", "change_pct", "price", "volume_ratio", "symbol") else "symbol"
+    reverse = sort_dir == "desc"
+
+    def safe_sort(item):
+        val = item.get(sort_key)
+        if val is None:
+            return float('inf') if not reverse else float('-inf')
+        return val
+
+    results.sort(key=safe_sort, reverse=reverse)
+
+    duration_ms = round((time.time() - start_time) * 1000)
+
+    return {
+        "scan_date": today,
+        "results": results,
+        "total": len(results),
+        "universe_size": len(SP100_TICKERS),
+        "filters_applied": filters_applied,
+        "scan_duration_ms": duration_ms,
+    }
+
+
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
