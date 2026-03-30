@@ -320,7 +320,7 @@ export default function CustomIndexBuilder() {
             </p>
 
             <img
-              src="/images/tools/custom-index-builder-og.jpg"
+              src="/images/tools/custom-index-builder-og.jpeg"
               alt="Custom Index Builder tool showing a weighted stock index performance chart compared against the S&P 500 benchmark"
               loading="eager"
               className="w-full rounded-xl mb-8 border border-slate-700/50 max-h-[250px] object-cover"

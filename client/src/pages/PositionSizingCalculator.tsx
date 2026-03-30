@@ -78,7 +78,7 @@ export default function PositionSizingCalculator() {
             </p>
 
             <img
-              src="/images/tools/position-calculator-og.jpg"
+              src="/images/tools/position-calculator-og.jpeg"
               alt="Position sizing calculator showing trade parameters, share quantity calculation, and risk-reward ratio analysis"
               loading="eager"
               className="w-full rounded-xl mb-8 border border-slate-700/50 max-h-[250px] object-cover"
