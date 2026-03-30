@@ -346,6 +346,27 @@ export function getRouteMeta(pathname: string): RouteMeta {
     };
   }
 
+  // Market Dashboard
+  if (pathname === "/market-dashboard") {
+    return {
+      title: "Live Market Dashboard — Free Stock Heatmap, Market Movers & Economic Calendar",
+      description: "Free live market dashboard with S&P 500 heatmap, market movers, economic calendar, and technical analysis. Track indices, forex, crypto, and commodities in real time.",
+      canonical: SITE_URL + "/market-dashboard",
+      type: "website",
+      keywords: "live stock market dashboard, free stock market heatmap, market overview today, stock market movers today, economic calendar trading, S&P 500 heatmap live, market dashboard free, trading dashboard",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Live Market Dashboard",
+          description: "Free live market dashboard with heatmap, movers, calendar, and technical analysis.",
+          url: SITE_URL + "/market-dashboard",
+          applicationCategory: "FinanceApplication",
+        },
+      ],
+    };
+  }
+
   // Custom Index Builder
   if (pathname === "/custom-index-builder") {
     return {

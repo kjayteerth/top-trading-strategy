@@ -28,6 +28,7 @@ export default function Footer() {
               <li><Link href="/how-to-backtest" className="hover:text-blue-400 transition inline-block py-1.5">How to Backtest</Link></li>
               <li><Link href="/position-sizing-calculator" className="hover:text-blue-400 transition inline-block py-1.5">Position Sizing Calculator</Link></li>
               <li><Link href="/custom-index-builder" className="hover:text-blue-400 transition inline-block py-1.5">Custom Index Builder</Link></li>
+              <li><Link href="/market-dashboard" className="hover:text-blue-400 transition inline-block py-1.5">Market Dashboard</Link></li>
               <li><Link href="/top-traders" className="hover:text-blue-400 transition inline-block py-1.5">Top Traders</Link></li>
             </ul>
           </div>

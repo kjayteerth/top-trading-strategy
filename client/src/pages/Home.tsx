@@ -418,6 +418,14 @@ if strategy.position_size > 0
                 </CardContent>
               </Card>
             </Link>
+            <Link href="/market-dashboard" className="group">
+              <Card className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border-blue-500/30 hover:border-blue-500/50 transition h-full">
+                <CardContent className="pt-5 pb-5">
+                  <h4 className="font-semibold text-white mb-1 group-hover:text-blue-400 transition">Live Market Dashboard</h4>
+                  <p className="text-xs text-slate-400">S&P 500 heatmap, market movers, economic calendar, and technical analysis — all live.</p>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         </section>
 
