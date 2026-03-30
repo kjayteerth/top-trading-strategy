@@ -426,6 +426,14 @@ if strategy.position_size > 0
                 </CardContent>
               </Card>
             </Link>
+            <Link href="/market-scanner" className="group">
+              <Card className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 border-green-500/30 hover:border-green-500/50 transition h-full">
+                <CardContent className="pt-5 pb-5">
+                  <h4 className="font-semibold text-white mb-1 group-hover:text-green-400 transition">Daily Market Scanner</h4>
+                  <p className="text-xs text-slate-400">Which S&P 100 stocks are triggering RSI(2), Bollinger Bands, and IBS signals today?</p>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         </section>
 

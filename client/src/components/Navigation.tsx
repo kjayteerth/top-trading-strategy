@@ -75,6 +75,9 @@ export default function Navigation() {
               {resourcesOpen && (
                 <div className="absolute top-full left-0 pt-2 z-50">
                 <div className="w-64 bg-slate-800 border border-slate-700 rounded-lg shadow-xl py-2">
+                  <Link href="/market-scanner" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
+                    Daily Market Scanner
+                  </Link>
                   <Link href="/glossary" className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 transition">
                     Trading Glossary A-Z
                   </Link>
@@ -138,6 +141,9 @@ export default function Navigation() {
             <div className="px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">Resources</div>
             <Link href="/top-traders" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
               Top Traders
+            </Link>
+            <Link href="/market-scanner" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
+              Daily Market Scanner
             </Link>
             <Link href="/glossary" onClick={() => setMobileOpen(false)} className="block px-6 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg">
               Trading Glossary A-Z

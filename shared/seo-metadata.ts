@@ -346,6 +346,27 @@ export function getRouteMeta(pathname: string): RouteMeta {
     };
   }
 
+  // Market Scanner
+  if (pathname === "/market-scanner") {
+    return {
+      title: "Daily Market Scanner — Free RSI(2), Bollinger Bands & IBS Signals Today",
+      description: "Free daily market scanner showing which S&P 100 stocks are triggering RSI(2) oversold, Bollinger Bands mean reversion, and IBS buy signals right now. Updated every trading day.",
+      canonical: SITE_URL + "/market-scanner",
+      type: "website",
+      keywords: "daily market scanner, RSI oversold stocks today, Bollinger Bands buy signals, IBS trading signals, mean reversion scanner, free stock scanner, oversold stocks S&P 500",
+      schema: [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Daily Market Scanner",
+          description: "Free daily scanner for RSI(2), Bollinger Bands, and IBS signals on S&P 100 stocks.",
+          url: SITE_URL + "/market-scanner",
+          applicationCategory: "FinanceApplication",
+        },
+      ],
+    };
+  }
+
   // Market Dashboard
   if (pathname === "/market-dashboard") {
     return {

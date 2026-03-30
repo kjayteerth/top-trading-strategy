@@ -215,6 +215,190 @@ async def get_index_data(req: IndexRequest):
     return response
 
 
+# ---------- Market Scanner ----------
+
+# S&P 100 tickers (most liquid US large-caps)
+SP100_TICKERS = [
+    "AAPL", "ABBV", "ABT", "ACN", "ADBE", "AIG", "AMD", "AMGN", "AMT", "AMZN",
+    "AVGO", "AXP", "BA", "BAC", "BK", "BKNG", "BLK", "BMY", "BRK-B", "C",
+    "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CRM", "CSCO", "CVS",
+    "CVX", "DE", "DHR", "DIS", "DOW", "DUK", "EMR", "EXC", "F", "FDX",
+    "GD", "GE", "GILD", "GM", "GOOG", "GOOGL", "GS", "HD", "HON", "IBM",
+    "INTC", "INTU", "ISRG", "JNJ", "JPM", "KHC", "KO", "LIN", "LLY", "LMT",
+    "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK",
+    "MS", "MSFT", "NEE", "NFLX", "NKE", "NOW", "NVDA", "ORCL", "PEP", "PFE",
+    "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SCHW", "SO", "SPG", "T",
+    "TGT", "TMO", "TMUS", "TSLA", "TXN", "UNH", "UNP", "UPS", "USB", "V",
+    "VZ", "WFC", "WMT", "XOM",
+]
+
+# Simple in-memory cache: { "YYYY-MM-DD": response_dict }
+_scanner_cache: dict = {}
+
+
+def compute_rsi(series: pd.Series, period: int = 2) -> pd.Series:
+    """Compute RSI for a given period."""
+    delta = series.diff()
+    gain = delta.where(delta > 0, 0.0)
+    loss = -delta.where(delta < 0, 0.0)
+    avg_gain = gain.rolling(window=period, min_periods=period).mean()
+    avg_loss = loss.rolling(window=period, min_periods=period).mean()
+    rs = avg_gain / avg_loss.replace(0, np.nan)
+    rsi = 100 - (100 / (1 + rs))
+    return rsi
+
+
+def compute_ibs(high: pd.Series, low: pd.Series, close: pd.Series) -> pd.Series:
+    """Compute Internal Bar Strength: (Close - Low) / (High - Low)."""
+    range_hl = high - low
+    return (close - low) / range_hl.replace(0, np.nan)
+
+
+@app.get("/api/scanner")
+async def market_scanner():
+    """Scan S&P 100 stocks for RSI(2), Bollinger Bands, and IBS signals."""
+    import time
+    start_time = time.time()
+
+    today = datetime.now().strftime("%Y-%m-%d")
+
+    # Return cached results if available
+    if today in _scanner_cache:
+        cached = _scanner_cache[today]
+        cached["from_cache"] = True
+        return cached
+
+    # Download ~250 trading days of data (enough for 200-SMA + 20-day BB)
+    start_date = (datetime.now() - timedelta(days=400)).strftime("%Y-%m-%d")
+
+    try:
+        data = yf.download(
+            SP100_TICKERS,
+            start=start_date,
+            end=None,  # up to today
+            auto_adjust=True,
+            progress=False,
+            threads=True,
+        )
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Failed to fetch market data: {str(e)}")
+
+    if data.empty:
+        raise HTTPException(status_code=404, detail="No market data returned")
+
+    close = data["Close"]
+    high = data["High"]
+    low = data["Low"]
+
+    rsi2_signals = []
+    bollinger_signals = []
+    ibs_signals = []
+
+    for sym in SP100_TICKERS:
+        try:
+            if sym not in close.columns:
+                continue
+
+            c = close[sym].dropna()
+            h = high[sym].dropna()
+            l = low[sym].dropna()
+
+            if len(c) < 201:  # need 200 days for SMA
+                continue
+
+            price = round(float(c.iloc[-1]), 2)
+            prev_price = float(c.iloc[-2])
+            change_pct = round((price / prev_price - 1) * 100, 2)
+
+            # Get company name (use ticker as fallback)
+            name = sym
+
+            # --- RSI(2) Signal ---
+            rsi = compute_rsi(c, 2)
+            rsi_val = float(rsi.iloc[-1]) if not np.isnan(rsi.iloc[-1]) else 999
+            sma200 = float(c.rolling(200).mean().iloc[-1])
+            above_sma200 = price > sma200
+
+            if rsi_val < 10 and above_sma200:
+                rsi2_signals.append({
+                    "symbol": sym,
+                    "name": name,
+                    "price": price,
+                    "rsi2": round(rsi_val, 1),
+                    "change_pct": change_pct,
+                    "sma200": round(sma200, 2),
+                    "above_sma200": True,
+                })
+
+            # --- Bollinger Bands Signal ---
+            sma20 = c.rolling(20).mean()
+            std20 = c.rolling(20).std()
+            bb_lower = sma20 - 2 * std20
+            bb_middle = sma20
+
+            # Signal: yesterday closed below lower BB, today closed back inside (above lower BB)
+            if len(c) >= 3:
+                yesterday_below = float(c.iloc[-2]) < float(bb_lower.iloc[-2])
+                today_inside = price > float(bb_lower.iloc[-1])
+                if yesterday_below and today_inside:
+                    bollinger_signals.append({
+                        "symbol": sym,
+                        "name": name,
+                        "price": price,
+                        "bb_lower": round(float(bb_lower.iloc[-1]), 2),
+                        "bb_middle": round(float(bb_middle.iloc[-1]), 2),
+                        "change_pct": change_pct,
+                    })
+
+            # --- IBS Signal ---
+            if len(h) >= 2 and len(l) >= 2:
+                ibs_val = compute_ibs(h, l, c)
+                # Use previous day's IBS (signal for today's open entry)
+                prev_ibs = float(ibs_val.iloc[-2]) if not np.isnan(ibs_val.iloc[-2]) else 999
+                if prev_ibs < 0.20:
+                    ibs_signals.append({
+                        "symbol": sym,
+                        "name": name,
+                        "price": price,
+                        "ibs": round(prev_ibs, 3),
+                        "change_pct": change_pct,
+                    })
+
+        except Exception:
+            continue  # skip problematic tickers silently
+
+    # Sort by signal strength
+    rsi2_signals.sort(key=lambda x: x["rsi2"])
+    bollinger_signals.sort(key=lambda x: x["change_pct"])
+    ibs_signals.sort(key=lambda x: x["ibs"])
+
+    duration_ms = round((time.time() - start_time) * 1000)
+
+    # Determine market status (simple: US market hours 9:30-16:00 ET)
+    from datetime import timezone
+    now_utc = datetime.now(timezone.utc)
+    et_hour = (now_utc.hour - 4) % 24  # rough ET offset
+    is_weekend = now_utc.weekday() >= 5
+    market_open = not is_weekend and 9 <= et_hour < 16
+
+    response = {
+        "scan_date": today,
+        "market_status": "open" if market_open else "closed",
+        "rsi2_signals": rsi2_signals,
+        "bollinger_signals": bollinger_signals,
+        "ibs_signals": ibs_signals,
+        "universe_size": len(SP100_TICKERS),
+        "scan_duration_ms": duration_ms,
+        "from_cache": False,
+    }
+
+    # Cache today's results
+    _scanner_cache.clear()  # only keep one day
+    _scanner_cache[today] = response
+
+    return response
+
+
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
