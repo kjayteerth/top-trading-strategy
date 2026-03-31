@@ -6,16 +6,16 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Top Trading Strategies — 8 Proven Backtested Day Trading & Swing Trading Systems</title>
-    <meta name="description" content="Discover 8 proven, backtested trading strategies for day trading and swing trading US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data." />
+    <title>8 Proven Backtested Trading Strategies | TopTradingStrategy</title>
+    <meta name="description" content="8 proven, backtested trading strategies for US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data." />
     <meta name="keywords" content="trading strategies, day trading strategies, swing trading strategies, backtested trading strategies, mean reversion trading, trend following, RSI trading strategy, Pine Script, TradingView strategies" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://toptradingstrategy.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Top Trading Strategies — 8 Proven Backtested Trading Systems" />
-    <meta property="og:description" content="Discover 8 proven, backtested trading strategies for day trading and swing trading US stocks. Complete entry/exit rules, Pine Script code, and performance data." />
+    <meta property="og:title" content="8 Proven Backtested Trading Strategies | TopTradingStrategy" />
+    <meta property="og:description" content="8 proven, backtested trading strategies for US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data." />
     <meta property="og:url" content="https://toptradingstrategy.com/" />
     <meta property="og:site_name" content="TopTradingStrategy.com" />
     <meta property="og:image" content="https://toptradingstrategy.com/og-image.jpg" />
@@ -24,8 +24,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Top Trading Strategies — 8 Proven Backtested Trading Systems" />
-    <meta name="twitter:description" content="Discover 8 proven, backtested trading strategies for day trading and swing trading US stocks." />
+    <meta name="twitter:title" content="8 Proven Backtested Trading Strategies | TopTradingStrategy" />
+    <meta name="twitter:description" content="8 proven, backtested trading strategies for US stocks. Entry/exit rules, Pine Script code, and 10+ years of data." />
     <meta name="twitter:image" content="https://toptradingstrategy.com/og-image.jpg" />
 
     <!-- Structured Data -->
@@ -56,20 +56,29 @@
 
   <body>
     <div id="root">
-      <!-- Inline loading skeleton for instant FCP before React hydrates -->
-      <div style="min-height:100vh;background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);display:flex;flex-direction:column">
-        <div style="border-bottom:1px solid rgba(51,65,85,.5);padding:16px 24px;display:flex;align-items:center;gap:12px">
-          <div style="width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#06b6d4)"></div>
+      <!-- Loading skeleton for instant FCP before React hydrates -->
+      <div class="skeleton-page">
+        <div class="skeleton-header">
+          <div class="skeleton-logo"></div>
           <div>
-            <div style="color:#fff;font-weight:700;font-size:18px;font-family:system-ui,sans-serif">TopTradingStrategy.com</div>
-            <div style="color:#94a3b8;font-size:11px;font-family:system-ui,sans-serif">Proven Backtested Trading Systems</div>
+            <div class="skeleton-brand">TopTradingStrategy.com</div>
+            <div class="skeleton-tagline">Proven Backtested Trading Systems</div>
           </div>
         </div>
-        <div style="flex:1;display:flex;align-items:center;justify-content:center">
-          <div style="width:32px;height:32px;border:2px solid #3b82f6;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-spinner"></div>
         </div>
       </div>
-      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+      <style>
+        .skeleton-page{min-height:100vh;background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);display:flex;flex-direction:column}
+        .skeleton-header{border-bottom:1px solid rgba(51,65,85,.5);padding:16px 24px;display:flex;align-items:center;gap:12px}
+        .skeleton-logo{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#06b6d4)}
+        .skeleton-brand{color:#fff;font-weight:700;font-size:18px;font-family:system-ui,sans-serif}
+        .skeleton-tagline{color:#94a3b8;font-size:11px;font-family:system-ui,sans-serif}
+        .skeleton-body{flex:1;display:flex;align-items:center;justify-content:center}
+        .skeleton-spinner{width:32px;height:32px;border:2px solid #3b82f6;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+      </style>
     </div>
     <script type="module" src="/src/main.tsx"></script>
     <script

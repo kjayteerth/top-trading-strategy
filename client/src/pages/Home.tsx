@@ -16,8 +16,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
       <SEOHead
-        title="Top Trading Strategies — 8 Proven Backtested Day Trading & Swing Trading Systems"
-        description="Discover 8 proven, backtested trading strategies for day trading and swing trading US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data. RSI(2), VCP, Bollinger Bands, and more."
+        title="8 Proven Backtested Trading Strategies | TopTradingStrategy"
+        description="8 proven, backtested trading strategies for US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data."
         canonicalPath="/"
         keywords="trading strategies, day trading strategies, swing trading strategies, backtested trading strategies, mean reversion trading, trend following strategy, RSI trading strategy, best trading strategies for beginners, profitable trading systems, Pine Script trading strategies"
       />
@@ -81,7 +81,7 @@ export default function Home() {
 
         {/* Strategy Comparison */}
         <section id="strategies" className="mb-12">
-          <h3 className="text-2xl font-bold text-white mb-2">Trading Strategy Comparison</h3>
+          <h2 className="text-2xl font-bold text-white mb-2">Trading Strategy Comparison</h2>
           <p className="text-slate-400 mb-6">Compare the performance metrics of our best <strong>algorithmic trading strategies</strong> and <strong>automated trading systems</strong>. Click any strategy to preview, or visit its dedicated page for the full deep-dive:</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {strategies.map((strategy) => (
@@ -309,7 +309,7 @@ if strategy.position_size > 0
 
         {/* Key Principles */}
         <section className="mb-12">
-          <h3 className="text-2xl font-bold text-white mb-6">Key Principles for Successful Trading</h3>
+          <h2 className="text-2xl font-bold text-white mb-6">Key Principles for Successful Trading Strategies</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <Card className="bg-slate-800/50 border-slate-700/50">
               <CardHeader>
@@ -344,7 +344,7 @@ if strategy.position_size > 0
 
         {/* Explore More Section */}
         <section className="mb-12">
-          <h3 className="text-2xl font-bold text-white mb-6">Trading Tools & Resources</h3>
+          <h2 className="text-2xl font-bold text-white mb-6">Trading Strategy Tools & Resources</h2>
           <div className="grid md:grid-cols-3 gap-4">
             <Link href="/strategy-quiz" className="group">
               <Card className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border-blue-500/30 hover:border-blue-500/50 transition h-full">
@@ -439,7 +439,7 @@ if strategy.position_size > 0
 
         {/* CTA Section */}
         <section className="mb-12 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 rounded-xl p-8 border border-blue-500/30 text-center">
-          <h3 className="text-2xl font-bold text-white mb-4">Ready to Start Trading Profitably?</h3>
+          <h2 className="text-2xl font-bold text-white mb-4">Ready to Start Trading Profitably?</h2>
           <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
             Download the complete trading strategies master guide and start implementing these proven <strong>profitable trading strategies</strong> on TradingView today. All strategies include Pine Script code, detailed checklists, and backtesting results.
           </p>

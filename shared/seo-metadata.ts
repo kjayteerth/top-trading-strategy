@@ -67,8 +67,8 @@ export function getRouteMeta(pathname: string): RouteMeta {
   // Home
   if (pathname === "/") {
     return {
-      title: "Top Trading Strategies — 8 Proven Backtested Day Trading & Swing Trading Systems",
-      description: "Discover 8 proven, backtested trading strategies for day trading and swing trading US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data.",
+      title: "8 Proven Backtested Trading Strategies | TopTradingStrategy",
+      description: "8 proven, backtested trading strategies for US stocks. Complete entry/exit rules, Pine Script code, and 10+ years of performance data.",
       canonical: SITE_URL + "/",
       type: "website",
       keywords: "trading strategies, day trading strategies, swing trading strategies, backtested trading strategies, mean reversion trading, trend following, RSI trading strategy, Pine Script, TradingView strategies",
