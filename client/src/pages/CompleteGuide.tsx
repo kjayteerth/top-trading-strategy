@@ -94,7 +94,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="Can you trade without a strategy?">
-                <p>Yes, but you'll almost certainly lose money. Research from Brad Barber at UC Davis shows that 70-90% of retail traders lose money, and the common denominator is lack of a systematic approach. Without predefined rules, every decision becomes emotional — and emotions are the enemy of profitable trading. You'll hold losers too long, sell winners too early, and revenge-trade after losses.</p>
+                <p>Yes, but you'll almost certainly lose money. Research from <a href="https://www.investopedia.com/articles/active-trading/053115/average-rate-return-day-traders.asp" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Brad Barber at UC Davis</a> shows that 70-90% of retail traders lose money, and the common denominator is lack of a systematic approach. Without predefined rules, every decision becomes emotional — and emotions are the enemy of profitable trading. You'll hold losers too long, sell winners too early, and revenge-trade after losses.</p>
               </Q>
 
               <Q q="Do professional traders use strategies or intuition?">
@@ -135,7 +135,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="What's the difference between day trading and swing trading strategies?">
-                <p>Day trading strategies close all positions before the market closes each day — zero overnight risk, but requires 4-8 hours daily and $25,000 minimum (US Pattern Day Trader rule). Swing trading strategies hold positions for 2-30 days — compatible with a day job, lower capital requirements, but carries overnight gap risk. Most strategies on this site are swing trading systems. See our full <Link href="/compare/day-trading-vs-swing-trading" className="text-blue-400 hover:text-blue-300">day trading vs swing trading comparison</Link>.</p>
+                <p>Day trading strategies close all positions before the market closes each day — zero overnight risk, but requires 4-8 hours daily and $25,000 minimum (<a href="https://www.finra.org/investors/investing/investing-basics/day-trading" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">US Pattern Day Trader rule</a>). Swing trading strategies hold positions for 2-30 days — compatible with a day job, lower capital requirements, but carries overnight gap risk. Most strategies on this site are swing trading systems. See our full <Link href="/compare/day-trading-vs-swing-trading" className="text-blue-400 hover:text-blue-300">day trading vs swing trading comparison</Link>.</p>
               </Q>
 
               <Q q="What's the difference between discretionary and systematic strategies?">
@@ -218,7 +218,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="Why a strategy works on SPY but not on small-caps">
-                <p>Different instruments have different market microstructures. SPY is the most liquid ETF in the world — tight spreads, deep order books, mean-reverting behavior. Small-cap stocks have wide spreads (eating into profits), thin liquidity (causing slippage), and are more prone to momentum/trending behavior than mean reversion. A mean reversion strategy like RSI(2) works on SPY because there are billions of dollars of algorithmic arbitrage activity pulling prices back to fair value. That force doesn't exist in a $200M market-cap stock.</p>
+                <p>Different instruments have different market microstructures. SPY is the <a href="https://www.investopedia.com/articles/investing/122215/spy-spdr-sp-500-trust-etf.asp" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">most liquid ETF in the world</a> — tight spreads, deep order books, mean-reverting behavior. Small-cap stocks have wide spreads (eating into profits), thin liquidity (causing slippage), and are more prone to momentum/trending behavior than mean reversion. A mean reversion strategy like RSI(2) works on SPY because there are billions of dollars of algorithmic arbitrage activity pulling prices back to fair value. That force doesn't exist in a $200M market-cap stock.</p>
               </Q>
 
               <Q q="Market regime dependence — what works in bull markets fails in bear markets">
@@ -272,7 +272,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="The VIX as a regime indicator">
-                <p>The VIX (CBOE Volatility Index) is a useful proxy for market regime. VIX 12-18: calm market, mean reversion thrives. VIX 18-25: normal volatility, both approaches work. VIX 25-35: elevated fear, reduce position sizes, trend following starts to outperform. VIX 35+: crisis mode, mean reversion is dangerous, cash is king. Our <Link href="/market-dashboard" className="text-blue-400 hover:text-blue-300">Market Dashboard</Link> shows live VIX data. Many experienced traders reduce position sizes by 50% when VIX exceeds 25.</p>
+                <p>The <a href="https://www.investopedia.com/terms/v/vix.asp" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">VIX (CBOE Volatility Index)</a> is a useful proxy for market regime. VIX 12-18: calm market, mean reversion thrives. VIX 18-25: normal volatility, both approaches work. VIX 25-35: elevated fear, reduce position sizes, trend following starts to outperform. VIX 35+: crisis mode, mean reversion is dangerous, cash is king. Our <Link href="/market-dashboard" className="text-blue-400 hover:text-blue-300">Market Dashboard</Link> shows live VIX data. Many experienced traders reduce position sizes by 50% when VIX exceeds 25.</p>
               </Q>
 
               <Q q="Why 'the strategy stopped working' is usually temporary">
@@ -293,7 +293,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="The Kelly Criterion — how much to bet (and why half-Kelly is better)">
-                <p>The Kelly Criterion is a mathematical formula that calculates the optimal bet size to maximize long-term growth: Kelly% = (Win% x Avg Win / Avg Loss - Loss%) / (Avg Win / Avg Loss). For the RSI(2) strategy: Kelly = (0.75 x 1.2/1.0 - 0.25) / (1.2/1.0) = 54%. This means Kelly says to risk 54% per trade — which is insane. In practice, traders use "half-Kelly" (27%) or "quarter-Kelly" (13.5%). Most conservative professionals use 1-2%, which is approximately 1/20th to 1/10th Kelly — deliberately sub-optimal for growth but dramatically safer.</p>
+                <p>The <a href="https://www.investopedia.com/articles/trading/04/091504.asp" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Kelly Criterion</a> is a mathematical formula that calculates the optimal bet size to maximize long-term growth: Kelly% = (Win% x Avg Win / Avg Loss - Loss%) / (Avg Win / Avg Loss). For the RSI(2) strategy: Kelly = (0.75 x 1.2/1.0 - 0.25) / (1.2/1.0) = 54%. This means Kelly says to risk 54% per trade — which is insane. In practice, traders use "half-Kelly" (27%) or "quarter-Kelly" (13.5%). Most conservative professionals use 1-2%, which is approximately 1/20th to 1/10th Kelly — deliberately sub-optimal for growth but dramatically safer.</p>
               </Q>
 
               <Q q="Correlation risk — why 5 tech stocks is not diversification">
@@ -318,7 +318,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="Why the best traders are boring traders">
-                <p>Exciting trading means you're making emotional decisions. Boring trading means you're following a system. Mark Minervini has said his actual trading is "95% sitting and waiting." Ed Seykota trades maybe 20-30 times per year. The best traders have automated or systematized their process to the point where there's nothing to think about — the rules dictate every action. If trading feels exciting, you're probably doing it wrong.</p>
+                <p>Exciting trading means you're making emotional decisions. Boring trading means you're following a system. <a href="https://www.minervini.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Mark Minervini</a> has said his actual trading is "95% sitting and waiting." <a href="https://www.seykota.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Ed Seykota</a> trades maybe 20-30 times per year. The best traders have automated or systematized their process to the point where there's nothing to think about — the rules dictate every action. If trading feels exciting, you're probably doing it wrong.</p>
               </Q>
             </section>
 
@@ -381,7 +381,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="Should I buy a trading course?">
-                <p>Probably not. 90% of trading courses sell motivation, not edge. They teach you "indicators" and "patterns" without backtesting data to prove they work. The information in the best trading courses is available for free in books and websites like this one. The exception: courses by traders with documented, audited track records (Mark Minervini's program, for example, is backed by two US Investing Championships). Before spending $500-$5,000 on a course, ask: "Does this course show me backtested results, or just theoretical concepts?"</p>
+                <p>Probably not. 90% of trading courses sell motivation, not edge. They teach you "indicators" and "patterns" without backtesting data to prove they work. The information in the best trading courses is available for free in books and websites like this one. The exception: courses by traders with documented, audited track records (<a href="https://www.usinvestingchampionship.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Mark Minervini's program</a>, for example, is backed by two US Investing Championships). Before spending $500-$5,000 on a course, ask: "Does this course show me backtested results, or just theoretical concepts?"</p>
               </Q>
 
               <Q q="Are free strategies as good as paid ones?">
@@ -389,7 +389,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="What broker should I use?">
-                <p>For swing trading US stocks with the strategies on this site: Interactive Brokers (lowest costs, best execution, most tools), Charles Schwab/TD Ameritrade (great for beginners, free ThinkorSwim platform), or Alpaca (API-friendly for automation). For TradingView backtesting and alerts: any broker with TradingView integration. The key criteria: (1) low commissions/spreads, (2) reliable order execution, (3) good charting tools, (4) no predatory practices like payment for order flow on large orders.</p>
+                <p>For swing trading US stocks with the strategies on this site: <a href="https://www.interactivebrokers.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Interactive Brokers</a> (lowest costs, best execution, most tools), <a href="https://www.schwab.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Charles Schwab/TD Ameritrade</a> (great for beginners, free ThinkorSwim platform), or <a href="https://alpaca.markets/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Alpaca</a> (API-friendly for automation). For TradingView backtesting and alerts: any broker with TradingView integration. The key criteria: (1) low commissions/spreads, (2) reliable order execution, (3) good charting tools, (4) no predatory practices like payment for order flow on large orders.</p>
               </Q>
 
               <Q q="Do I need to watch the market all day?">
@@ -397,7 +397,7 @@ export default function CompleteGuide() {
               </Q>
 
               <Q q="Is algorithmic trading replacing manual trading?">
-                <p>Algorithms account for 60-70% of stock market volume, but this doesn't mean manual traders can't profit. Algorithms are optimized for high-frequency trading (microsecond execution) and market-making — they don't compete directly with swing traders who hold for 2-30 days. In fact, algorithmic activity CREATES the mean reversion patterns that strategies like RSI(2) exploit. The algorithms that rebalance institutional portfolios cause overshooting that manual traders can capture.</p>
+                <p><a href="https://www.investopedia.com/terms/a/algorithmictrading.asp" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Algorithms account for 60-70% of stock market volume</a>, but this doesn't mean manual traders can't profit. Algorithms are optimized for high-frequency trading (microsecond execution) and market-making — they don't compete directly with swing traders who hold for 2-30 days. In fact, algorithmic activity CREATES the mean reversion patterns that strategies like RSI(2) exploit. The algorithms that rebalance institutional portfolios cause overshooting that manual traders can capture.</p>
               </Q>
 
               <Q q="What's the minimum account size for each strategy?">
