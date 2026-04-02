@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://toptradingstrategy.com/complete-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
     <loc>https://toptradingstrategy.com/strategy/rsi-2-mean-reversion</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

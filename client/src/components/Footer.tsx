@@ -22,6 +22,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-3">Resources</h4>
             <ul className="space-y-1 text-sm text-slate-400">
+              <li><Link href="/complete-guide" className="hover:text-blue-400 transition inline-block py-1.5">Complete Trading Guide</Link></li>
               <li><Link href="/blog" className="hover:text-blue-400 transition inline-block py-1.5">Blog</Link></li>
               <li><Link href="/glossary" className="hover:text-blue-400 transition inline-block py-1.5">Trading Glossary</Link></li>
               <li><Link href="/pine-script-tutorial" className="hover:text-blue-400 transition inline-block py-1.5">Pine Script Tutorial</Link></li>

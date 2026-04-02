@@ -346,6 +346,22 @@ export function getRouteMeta(pathname: string): RouteMeta {
     };
   }
 
+  // Complete Guide
+  if (pathname === "/complete-guide") {
+    return {
+      title: "The Complete Trading Strategies Guide — Everything You Need to Know",
+      description: "The definitive guide to trading strategies: backtesting, curve fitting, going live, risk management, psychology, and 50+ questions answered honestly.",
+      canonical: SITE_URL + "/complete-guide",
+      type: "article",
+      keywords: "trading strategies guide, how to backtest, curve fitting trading, when to go live trading, trading risk management, trading psychology, systematic trading guide, proven trading strategies",
+      datePublished: "2026-03-30",
+      dateModified: "2026-03-30",
+      schema: [
+        { "@context": "https://schema.org", "@type": "Article", headline: "The Complete Trading Strategies Guide", author: ORG, publisher: ORG, datePublished: "2026-03-30", dateModified: "2026-03-30", mainEntityOfPage: SITE_URL + "/complete-guide" },
+      ],
+    };
+  }
+
   // Stock Screener
   if (pathname === "/stock-screener") {
     return {

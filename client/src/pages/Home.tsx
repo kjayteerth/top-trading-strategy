@@ -346,6 +346,14 @@ if strategy.position_size > 0
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-white mb-6">Trading Strategy Tools & Resources</h2>
           <div className="grid md:grid-cols-3 gap-4">
+            <Link href="/complete-guide" className="group">
+              <Card className="bg-gradient-to-br from-purple-500/10 to-blue-500/10 border-purple-500/30 hover:border-purple-500/50 transition h-full">
+                <CardContent className="pt-5 pb-5">
+                  <h4 className="font-semibold text-white mb-1 group-hover:text-purple-400 transition">Complete Trading Guide</h4>
+                  <p className="text-xs text-slate-400">Everything about trading strategies: backtesting, curve fitting, going live, risk, psychology — 50+ questions answered.</p>
+                </CardContent>
+              </Card>
+            </Link>
             <Link href="/strategy-quiz" className="group">
               <Card className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border-blue-500/30 hover:border-blue-500/50 transition h-full">
                 <CardContent className="pt-5 pb-5">
