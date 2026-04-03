@@ -589,6 +589,173 @@ async def stock_screener(
     }
 
 
+# ---------- Strategy Tester ----------
+
+from strategies import PRESET_STRATEGIES
+from engine import Backtester
+from engine.strategy_base import OrderDirection as OD
+import io as _io
+from contextlib import redirect_stdout as _redirect
+
+
+class BacktestRequest(BaseModel):
+    ticker: str
+    strategy: str  # key from PRESET_STRATEGIES
+    period: str = "1Y"
+    start: Optional[str] = None
+    end: Optional[str] = None
+
+
+@app.get("/api/strategies")
+async def list_strategies():
+    """List available preset strategies for the demo."""
+    return [
+        {"id": k, "name": v["name"], "desc": v["desc"]}
+        for k, v in PRESET_STRATEGIES.items()
+    ]
+
+
+@app.post("/api/backtest")
+async def run_backtest(req: BacktestRequest):
+    """Run a backtest on a single ticker using a preset strategy."""
+    import time
+    start_time = time.time()
+
+    # Validate strategy
+    if req.strategy not in PRESET_STRATEGIES:
+        raise HTTPException(status_code=400, detail=f"Unknown strategy: {req.strategy}")
+
+    # Fetch data via yfinance
+    ticker = req.ticker.strip().upper()
+    start_date, end_date = get_date_range(req.period, req.start, req.end)
+
+    try:
+        data = yf.download(ticker, start=start_date, end=end_date,
+                           auto_adjust=True, progress=False)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Failed to fetch data for {ticker}: {e}")
+
+    if data.empty or len(data) < 30:
+        raise HTTPException(status_code=400, detail=f"Insufficient data for {ticker} in the selected period")
+
+    # Normalize columns for engine
+    df = data.copy()
+    df.columns = [c.lower() if isinstance(c, str) else c[0].lower() for c in df.columns]
+    if "adj close" in df.columns:
+        df = df.drop(columns=["adj close"])
+    for col in ["open", "high", "low", "close", "volume"]:
+        if col not in df.columns:
+            raise HTTPException(status_code=400, detail=f"Missing {col} column in data")
+
+    # Run backtest
+    strat_info = PRESET_STRATEGIES[req.strategy]
+    strategy = strat_info["class"]()
+
+    try:
+        with _redirect(_io.StringIO()):
+            bt = Backtester(strategy, "", preloaded_data=df, silent=True)
+            result = bt.run()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Backtest error: {str(e)[:100]}")
+
+    duration_ms = round((time.time() - start_time) * 1000)
+
+    # Build OHLC chart data
+    ohlc = [
+        {
+            "time": int(idx.timestamp()),
+            "open": round(float(row["open"]), 2),
+            "high": round(float(row["high"]), 2),
+            "low": round(float(row["low"]), 2),
+            "close": round(float(row["close"]), 2),
+        }
+        for idx, row in df.iterrows()
+    ]
+
+    # Build trade markers
+    markers = []
+    for t in result.trades:
+        is_long = t.direction == OD.LONG
+        is_win = t.pnl > 0
+        markers.append({
+            "time": int(t.entry_time.timestamp()),
+            "position": "belowBar" if is_long else "aboveBar",
+            "color": "#26a69a" if is_long else "#ef5350",
+            "shape": "arrowUp" if is_long else "arrowDown",
+            "text": t.entry_id,
+        })
+        markers.append({
+            "time": int(t.exit_time.timestamp()),
+            "position": "aboveBar" if is_long else "belowBar",
+            "color": "#26a69a" if is_win else "#ef5350",
+            "shape": "arrowDown" if is_long else "arrowUp",
+            "text": f"${t.pnl:+,.0f}",
+        })
+
+    # Build equity curve
+    equity = [
+        {"time": int(df.index[i].timestamp()), "value": round(float(result.equity_curve[i]), 2)}
+        for i in range(min(len(result.equity_curve), len(df)))
+    ]
+
+    # B&H equity
+    bnh_equity = []
+    if result.bnh_equity_curve:
+        bnh_equity = [
+            {"time": int(df.index[i].timestamp()), "value": round(float(result.bnh_equity_curve[i]), 2)}
+            for i in range(min(len(result.bnh_equity_curve), len(df)))
+        ]
+
+    # Trades list
+    trades = [
+        {
+            "num": i + 1,
+            "dir": "LONG" if t.direction == OD.LONG else "SHORT",
+            "entry_time": str(t.entry_time.date()),
+            "entry_price": round(t.entry_price, 2),
+            "exit_time": str(t.exit_time.date()),
+            "exit_price": round(t.exit_price, 2),
+            "pnl": round(t.pnl, 2),
+            "pnl_pct": round(t.pnl_percent, 2),
+            "bars": t.bars_held,
+            "reason": t.exit_reason,
+        }
+        for i, t in enumerate(result.trades)
+    ]
+
+    return {
+        "ok": True,
+        "ticker": ticker,
+        "strategy": strat_info["name"],
+        "period": f"{start_date} to {end_date}",
+        "bars": len(df),
+        "duration_ms": duration_ms,
+        "metrics": {
+            "net_profit": round(result.net_profit, 2),
+            "net_profit_pct": round(result.net_profit_percent, 2),
+            "total_trades": result.total_trades,
+            "winning_trades": result.winning_trades,
+            "losing_trades": result.losing_trades,
+            "win_rate": round(result.win_rate, 2),
+            "profit_factor": round(result.profit_factor, 3),
+            "max_drawdown_pct": round(result.max_drawdown_percent, 2),
+            "sharpe": round(result.sharpe_ratio, 3),
+            "sortino": round(result.sortino_ratio, 3),
+            "avg_trade": round(result.avg_trade_pnl, 2),
+            "avg_bars": round(result.avg_bars_in_trade, 1),
+            "bnh_pct": round(result.bnh_net_profit_percent, 2),
+            "alpha": round(result.net_profit_percent - result.bnh_net_profit_percent, 2),
+        },
+        "chart": {
+            "ohlc": ohlc,
+            "markers": markers,
+            "equity": equity,
+            "bnh": bnh_equity,
+        },
+        "trades": trades,
+    }
+
+
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}

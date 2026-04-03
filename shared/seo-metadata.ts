@@ -362,6 +362,38 @@ export function getRouteMeta(pathname: string): RouteMeta {
     };
   }
 
+  // Strategy Tester Landing
+  if (pathname === "/strategy-tester") {
+    return {
+      title: "Strategy Tester — 100% TradingView-Accurate Backtesting Engine",
+      description: "The only backtesting engine that matches TradingView trade-for-trade. Monte Carlo simulation, walk-forward optimization, confidence scoring, curve-fit detection, and AI-powered analysis.",
+      canonical: SITE_URL + "/strategy-tester",
+      type: "website",
+      keywords: "strategy tester, backtesting software, TradingView backtest accuracy, backtesting engine, Python backtesting, Monte Carlo trading, walk-forward optimization, trading strategy tester",
+      datePublished: "2026-04-02",
+      dateModified: "2026-04-02",
+      schema: [
+        { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Strategy Tester", description: "100% TradingView-accurate backtesting engine with Monte Carlo, walk-forward, and AI analysis", applicationCategory: "FinanceApplication", operatingSystem: "Windows, macOS, Linux", offers: { "@type": "Offer", price: "99", priceCurrency: "USD" } },
+      ],
+    };
+  }
+
+  // Strategy Tester Demo
+  if (pathname === "/strategy-tester/demo") {
+    return {
+      title: "Strategy Tester Demo — Backtest Trading Strategies on Any Stock Free",
+      description: "Test RSI, MACD, Bollinger Bands, EMA crossover, and Supertrend strategies on any stock with real historical data. Free online backtesting tool.",
+      canonical: SITE_URL + "/strategy-tester/demo",
+      type: "website",
+      keywords: "backtest trading strategy free, strategy tester demo, RSI backtest, MACD backtest, stock backtesting online, free backtesting tool",
+      datePublished: "2026-04-02",
+      dateModified: "2026-04-02",
+      schema: [
+        { "@context": "https://schema.org", "@type": "WebApplication", name: "Strategy Tester Demo", description: "Free online trading strategy backtesting tool", applicationCategory: "FinanceApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      ],
+    };
+  }
+
   // Stock Screener
   if (pathname === "/stock-screener") {
     return {
