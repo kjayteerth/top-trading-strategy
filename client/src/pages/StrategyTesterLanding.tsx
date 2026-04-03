@@ -40,7 +40,7 @@ export default function StrategyTesterLanding() {
       <SEOHead
         title="Strategy Tester — 100% TradingView-Accurate Backtesting Engine"
         description="The only backtesting engine that matches TradingView trade-for-trade. Test strategies with Monte Carlo simulation, walk-forward optimization, confidence scoring, and regime analysis. Python-powered, TradingView-accurate."
-        path="/strategy-tester"
+        canonicalPath="/strategy-tester"
       />
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <Navigation />

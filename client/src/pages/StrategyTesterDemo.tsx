@@ -242,7 +242,7 @@ export default function StrategyTester() {
       <SEOHead
         title="Strategy Tester — Backtest Trading Strategies Instantly"
         description="Test trading strategies on any stock with real historical data. RSI, MACD, Bollinger Bands, Supertrend and more. Free online backtesting tool."
-        path="/strategy-tester/demo"
+        canonicalPath="/strategy-tester/demo"
       />
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <Navigation />
