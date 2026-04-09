@@ -34,6 +34,7 @@ const StockScreener = lazy(() => import("./pages/StockScreener"));
 const CompleteGuide = lazy(() => import("./pages/CompleteGuide"));
 const StrategyTesterLanding = lazy(() => import("./pages/StrategyTesterLanding"));
 const StrategyTesterDemo = lazy(() => import("./pages/StrategyTesterDemo"));
+const StrategyTesterThankYou = lazy(() => import("./pages/StrategyTesterThankYou"));
 
 function PageLoader() {
   return (
@@ -70,6 +71,7 @@ function Router() {
           <Route path={"/complete-guide"} component={CompleteGuide} />
           <Route path={"/strategy-tester"} component={StrategyTesterLanding} />
           <Route path={"/strategy-tester/demo"} component={StrategyTesterDemo} />
+          <Route path={"/strategy-tester/thank-you"} component={StrategyTesterThankYou} />
           <Route path={"/about"} component={About} />
           <Route path={"/privacy-policy"} component={PrivacyPolicy} />
           <Route path={"/terms"} component={Terms} />
