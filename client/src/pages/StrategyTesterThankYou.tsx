@@ -225,7 +225,7 @@ export default function StrategyTesterThankYou() {
                       <div>
                         <p className="text-white font-medium">Download Strategy Tester</p>
                         <p className="text-slate-400 text-sm">Download the zip file and extract it anywhere on your computer.</p>
-                        <a href="/strategy-tester" className="text-blue-400 text-sm hover:underline inline-flex items-center gap-1 mt-1">
+                        <a href="/strategy-tester/download" className="text-blue-400 text-sm hover:underline inline-flex items-center gap-1 mt-1">
                           Go to download page <ArrowRight className="w-3 h-3" />
                         </a>
                       </div>

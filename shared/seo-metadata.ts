@@ -394,6 +394,22 @@ export function getRouteMeta(pathname: string): RouteMeta {
     };
   }
 
+  // Strategy Tester Download
+  if (pathname === "/strategy-tester/download") {
+    return {
+      title: "Download Strategy Tester — Free Backtesting Software for Trading Strategies",
+      description: "Download Strategy Tester for Windows, macOS, and Linux. The most accurate backtesting software that matches TradingView trade-for-trade. 50+ indicators, Monte Carlo simulation, walk-forward optimization, AI analysis. Free download.",
+      canonical: SITE_URL + "/strategy-tester/download",
+      type: "website",
+      keywords: "download strategy tester, download backtesting software, free backtesting tool download, trading strategy backtester download, strategy tester for windows, strategy tester for mac, download strategy backtester, backtesting software free download",
+      datePublished: "2026-04-10",
+      dateModified: "2026-04-10",
+      schema: [
+        { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Strategy Tester", description: "100% TradingView-accurate backtesting software with Monte Carlo, walk-forward, and AI analysis", applicationCategory: "FinanceApplication", operatingSystem: "Windows, macOS, Linux", downloadUrl: SITE_URL + "/downloads/StrategyTester_v2.0.zip", fileSize: "221KB", softwareVersion: "2.0", offers: { "@type": "Offer", price: "29", priceCurrency: "USD" } },
+      ],
+    };
+  }
+
   // Stock Screener
   if (pathname === "/stock-screener") {
     return {
