@@ -50,7 +50,7 @@ export default function StrategyTesterLanding() {
               tells you whether to risk your money — or walk away.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
-              <a href="https://strategytester.lemonsqueezy.com/buy/961394" target="_blank" rel="noopener noreferrer">
+              <a href="https://strategytester.lemonsqueezy.com/buy/961394" >
                 <button className="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-2 mx-auto">
                   Buy Strategy Tester
                   <ArrowRight className="w-5 h-5" />
@@ -419,7 +419,7 @@ export default function StrategyTesterLanding() {
               runs on your machine.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="https://strategytester.lemonsqueezy.com/buy/961394" target="_blank" rel="noopener noreferrer">
+              <a href="https://strategytester.lemonsqueezy.com/buy/961394" >
                 <button className="px-10 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xl transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-3 mx-auto">
                   Buy Strategy Tester
                   <ArrowRight className="w-6 h-6" />
