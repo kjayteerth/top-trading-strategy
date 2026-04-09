@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import SEOHead from "@/components/SEOHead";
@@ -21,6 +22,16 @@ function CompareRow({ feature, us, them }: { feature: string; us: boolean; them:
 }
 
 export default function StrategyTesterLanding() {
+  useEffect(() => {
+    // Load LemonSqueezy overlay script
+    if (!document.querySelector('script[src*="lemon.js"]')) {
+      const script = document.createElement("script");
+      script.src = "https://assets.lemonsqueezy.com/lemon.js";
+      script.defer = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
   return (
     <>
       <SEOHead
@@ -50,11 +61,9 @@ export default function StrategyTesterLanding() {
               tells you whether to risk your money — or walk away.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
-              <a href="https://strategytester.lemonsqueezy.com/buy/961394" >
-                <button className="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-2 mx-auto">
+              <a href="https://strategytester.lemonsqueezy.com/checkout/buy/34983d31-af2c-4ec1-8ddb-e85571be3405?embed=1" className="lemonsqueezy-button px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-2 mx-auto no-underline">
                   Buy Strategy Tester
                   <ArrowRight className="w-5 h-5" />
-                </button>
               </a>
               <Link href="/strategy-tester/demo">
                 <button className="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-lg transition-all border border-slate-700 flex items-center gap-2 mx-auto">
@@ -419,11 +428,9 @@ export default function StrategyTesterLanding() {
               runs on your machine.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="https://strategytester.lemonsqueezy.com/buy/961394" >
-                <button className="px-10 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xl transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-3 mx-auto">
+              <a href="https://strategytester.lemonsqueezy.com/checkout/buy/34983d31-af2c-4ec1-8ddb-e85571be3405?embed=1" className="lemonsqueezy-button px-10 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xl transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-3 mx-auto no-underline">
                   Buy Strategy Tester
                   <ArrowRight className="w-6 h-6" />
-                </button>
               </a>
               <Link href="/strategy-tester/demo">
                 <button className="px-10 py-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xl transition-all border border-slate-700 flex items-center gap-3 mx-auto">
