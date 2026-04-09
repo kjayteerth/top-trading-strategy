@@ -16,35 +16,50 @@ export default function StrategyTesterThankYou() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [emailInput, setEmailInput] = useState("");
+  const [needsEmail, setNeedsEmail] = useState(false);
 
-  useEffect(() => {
-    // Extract order number from URL
-    const params = new URLSearchParams(window.location.search);
-    const orderNumber = params.get("order") || params.get("order_number") || "";
-
-    if (!orderNumber) {
-      setError("No order number found. Please check your email for your license key.");
-      setLoading(false);
-      return;
-    }
-
-    // Fetch license key from server
-    fetch(`${LICENSE_SERVER}/order/key?order=${encodeURIComponent(orderNumber)}`)
+  const fetchKey = (query: string) => {
+    setLoading(true);
+    setError("");
+    fetch(`${LICENSE_SERVER}/order/key?${query}`)
       .then((r) => r.json())
       .then((data) => {
         if (data.ok) {
           setLicenseKey(data.key);
           setValidity(data.validity);
           setExpiresAt(data.expires_at);
+          setNeedsEmail(false);
         } else {
-          setError("Could not retrieve your license key. It may take a moment to process — try refreshing in 30 seconds.");
+          setError("Could not find your license key. Please double-check your email address, or contact support.");
+          setNeedsEmail(true);
         }
       })
       .catch(() => {
-        setError("Could not connect to the license server. Please try refreshing the page.");
+        setError("Could not connect to the license server. Please try again in a moment.");
+        setNeedsEmail(true);
       })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    // Check URL for order number
+    const params = new URLSearchParams(window.location.search);
+    const orderNumber = params.get("order") || params.get("order_number") || "";
+
+    if (orderNumber) {
+      fetchKey(`order=${encodeURIComponent(orderNumber)}`);
+    } else {
+      // No order number — ask for email
+      setLoading(false);
+      setNeedsEmail(true);
+    }
   }, []);
+
+  const lookupByEmail = () => {
+    if (!emailInput.trim()) return;
+    fetchKey(`email=${encodeURIComponent(emailInput.trim())}`);
+  };
 
   const copyKey = () => {
     navigator.clipboard.writeText(licenseKey);
@@ -114,18 +129,35 @@ export default function StrategyTesterThankYou() {
             </div>
           )}
 
-          {error && !loading && (
+          {needsEmail && !licenseKey && !loading && (
             <Card className="bg-slate-800/50 border-slate-700">
-              <CardContent className="p-8 text-center">
-                <AlertTriangle className="w-12 h-12 text-amber-400 mx-auto mb-4" />
-                <h1 className="text-2xl font-bold text-white mb-3">Almost There</h1>
-                <p className="text-slate-400 mb-6">{error}</p>
-                <button
-                  onClick={() => window.location.reload()}
-                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-medium transition-colors"
-                >
-                  Refresh Page
-                </button>
+              <CardContent className="p-8">
+                <div className="text-center mb-6">
+                  <CheckCircle className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
+                  <h1 className="text-2xl font-bold text-white mb-2">Thank you for your purchase!</h1>
+                  <p className="text-slate-400">Enter the email you used during checkout to retrieve your license key.</p>
+                </div>
+                {error && (
+                  <div className="mb-4 p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg text-amber-400 text-sm text-center">
+                    {error}
+                  </div>
+                )}
+                <div className="flex gap-3 max-w-md mx-auto">
+                  <input
+                    type="email"
+                    value={emailInput}
+                    onChange={(e) => setEmailInput(e.target.value)}
+                    placeholder="your@email.com"
+                    className="flex-1 bg-slate-900 border border-slate-600 text-white rounded-lg px-4 py-2.5 text-sm"
+                    onKeyDown={(e) => e.key === "Enter" && lookupByEmail()}
+                  />
+                  <button
+                    onClick={lookupByEmail}
+                    className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-medium transition-colors"
+                  >
+                    Get My Key
+                  </button>
+                </div>
               </CardContent>
             </Card>
           )}
