@@ -50,14 +50,20 @@ export default function StrategyTesterLanding() {
               tells you whether to risk your money — or walk away.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
+              <a href="https://strategytester.lemonsqueezy.com/buy/961394" target="_blank" rel="noopener noreferrer">
+                <button className="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-2 mx-auto">
+                  Buy Strategy Tester
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </a>
               <Link href="/strategy-tester/demo">
-                <button className="px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-blue-500/20 flex items-center gap-2 mx-auto">
-                  Try It Free — No Signup
+                <button className="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-lg transition-all border border-slate-700 flex items-center gap-2 mx-auto">
+                  Try Free Demo
                   <ArrowRight className="w-5 h-5" />
                 </button>
               </Link>
             </div>
-            <p className="text-sm text-slate-500">Pick a strategy. Enter any ticker. See results in seconds.</p>
+            <p className="text-sm text-slate-500">Try the demo free — no signup needed. Buy to unlock the full product.</p>
           </section>
 
           {/* ═══════════════ PROOF BAR ═══════════════ */}
@@ -408,17 +414,26 @@ export default function StrategyTesterLanding() {
               Stop guessing. Start knowing.
             </h2>
             <p className="text-lg text-slate-400 mb-8 max-w-xl mx-auto leading-relaxed">
-              Pick a strategy. Enter any stock ticker. See if it works — in seconds.
-              No signup. No credit card. No download.
+              Try the free demo with any stock ticker. When you're ready,
+              buy the full product — unlimited strategies, advanced analysis,
+              runs on your machine.
             </p>
-            <Link href="/strategy-tester/demo">
-              <button className="px-10 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xl transition-all hover:shadow-lg hover:shadow-blue-500/20 flex items-center gap-3 mx-auto">
-                Try Free Demo
-                <ArrowRight className="w-6 h-6" />
-              </button>
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="https://strategytester.lemonsqueezy.com/buy/961394" target="_blank" rel="noopener noreferrer">
+                <button className="px-10 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xl transition-all hover:shadow-lg hover:shadow-emerald-500/20 flex items-center gap-3 mx-auto">
+                  Buy Strategy Tester
+                  <ArrowRight className="w-6 h-6" />
+                </button>
+              </a>
+              <Link href="/strategy-tester/demo">
+                <button className="px-10 py-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xl transition-all border border-slate-700 flex items-center gap-3 mx-auto">
+                  Try Free Demo
+                  <ArrowRight className="w-6 h-6" />
+                </button>
+              </Link>
+            </div>
             <p className="text-sm text-slate-500 mt-4">
-              5 strategies • Any US stock • Real historical data • Results in seconds
+              Free demo • 5 strategies • Any US stock • No signup needed
             </p>
           </section>
 
