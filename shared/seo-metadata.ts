@@ -365,15 +365,23 @@ export function getRouteMeta(pathname: string): RouteMeta {
   // Strategy Tester Landing
   if (pathname === "/strategy-tester") {
     return {
-      title: "Strategy Tester — 100% TradingView-Accurate Backtesting Engine",
-      description: "The only backtesting engine that matches TradingView trade-for-trade. Monte Carlo simulation, walk-forward optimization, confidence scoring, curve-fit detection, and AI-powered analysis.",
+      title: "Strategy Tester — Backtesting Software That Matches TradingView Trade-for-Trade",
+      description: "Backtest trading strategies with 100% TradingView accuracy. 176/176 trades matched exactly. Monte Carlo simulation, walk-forward optimization, curve-fit detection, AI analysis. Test RSI, MACD, Bollinger Bands on any stock. Free demo.",
       canonical: SITE_URL + "/strategy-tester",
       type: "website",
-      keywords: "strategy tester, backtesting software, TradingView backtest accuracy, backtesting engine, Python backtesting, Monte Carlo trading, walk-forward optimization, trading strategy tester",
+      keywords: "backtesting software, strategy tester, backtest trading strategy, trading strategy backtesting, TradingView strategy tester alternative, free backtesting tool, Python backtesting, Monte Carlo trading, walk-forward optimization, nifty backtesting tool, backtesting software india",
       datePublished: "2026-04-02",
-      dateModified: "2026-04-02",
+      dateModified: "2026-04-10",
       schema: [
-        { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Strategy Tester", description: "100% TradingView-accurate backtesting engine with Monte Carlo, walk-forward, and AI analysis", applicationCategory: "FinanceApplication", operatingSystem: "Windows, macOS, Linux", offers: { "@type": "Offer", price: "99", priceCurrency: "USD" } },
+        { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Strategy Tester", description: "Backtesting software that matches TradingView trade-for-trade. Monte Carlo, walk-forward, confidence scoring, curve-fit detection, AI analysis.", applicationCategory: "FinanceApplication", operatingSystem: "Windows, macOS, Linux", downloadUrl: SITE_URL + "/downloads/StrategyTester_v2.0.zip", softwareVersion: "2.0", offers: { "@type": "Offer", price: "29", priceCurrency: "USD" } },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
+          { "@type": "Question", name: "Is backtesting reliable? Does it actually work?", acceptedAnswer: { "@type": "Answer", text: "Backtesting is reliable when the execution model is accurate and results are validated. Strategy Tester uses a TradingView-matched execution model (verified 176/176 trades) plus Monte Carlo and walk-forward validation." }},
+          { "@type": "Question", name: "Why doesn't my TradingView backtest match live trading?", acceptedAnswer: { "@type": "Answer", text: "TradingView uses simplified intrabar assumptions and perfect fills. These can make backtests 30-50% too optimistic. Strategy Tester replicates TradingView's exact execution model and adds validation tools." }},
+          { "@type": "Question", name: "How do I know if my strategy is overfit?", acceptedAnswer: { "@type": "Answer", text: "Strategy Tester includes curve-fit detection with 6 statistical tests plus walk-forward optimization — the gold standard for detecting overfitting." }},
+          { "@type": "Question", name: "Can I backtest without coding?", acceptedAnswer: { "@type": "Answer", text: "Yes. Strategy Tester includes a Web Dashboard where you select a strategy, enter a ticker, and click Run. No coding needed. PineScript files can also be uploaded directly." }},
+          { "@type": "Question", name: "Does it support Indian stocks?", acceptedAnswer: { "@type": "Answer", text: "Yes. Strategy Tester supports Indian stocks via NSE (.NS) and BSE (.BO) tickers, including Nifty 50 and Bank Nifty. Also supports US stocks, forex, and crypto." }},
+          { "@type": "Question", name: "Is my strategy data safe?", acceptedAnswer: { "@type": "Answer", text: "Strategy Tester runs 100% on your local machine. Your strategies and data never leave your computer." }},
+        ]},
       ],
     };
   }
