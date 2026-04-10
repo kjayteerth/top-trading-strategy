@@ -217,7 +217,7 @@ export default function StrategyTesterLanding() {
 
           {/* Breadcrumbs */}
           <div className="pt-4">
-            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Strategy Tester" }]} />
+            <Breadcrumbs items={[{ label: "Strategy Tester" }]} />
           </div>
 
           {/* ═══════ HERO + PRODUCT VISUAL ═══════ */}
