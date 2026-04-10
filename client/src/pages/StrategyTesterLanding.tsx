@@ -46,46 +46,109 @@ const CHECKOUT = "https://strategytester.lemonsqueezy.com/checkout/buy/34983d31-
 /* ── Product mockups (CSS-only, no images needed) ────── */
 
 function ChartMockup() {
+  // Candle data: [open, close, high, low] — normalized to 0-100 scale
+  const candles: [number,number,number,number,number][] = [
+    // [open, close, high, low, bullish]
+    [40,45,48,38,1],[45,42,47,40,0],[42,48,50,41,1],[48,46,51,44,0],[46,52,54,45,1],
+    [52,50,55,48,0],[50,55,57,49,1],[55,53,58,51,0],[53,58,60,52,1],[58,56,61,54,0],
+    [56,54,59,52,0],[54,50,56,48,0],[50,46,52,44,0],[46,49,51,44,1],[49,53,55,47,1],
+    [53,57,59,51,1],[57,55,60,53,0],[55,60,62,54,1],[60,58,63,56,0],[58,62,65,57,1],
+    [62,60,66,58,0],[60,65,68,59,1],[65,63,69,61,0],[63,67,70,62,1],[67,64,71,62,0],
+    [64,68,72,63,1],[68,72,75,67,1],[72,70,76,68,0],[70,74,77,69,1],[74,71,78,69,0],
+    [71,76,79,70,1],[76,73,80,71,0],[73,78,82,72,1],[78,76,83,74,0],[76,80,84,75,1],
+    [80,78,85,76,0],[78,82,86,77,1],[82,79,87,77,0],[79,75,83,73,0],[75,72,78,70,0],
+  ];
+
   return (
     <div className="bg-[#131722] rounded-xl border border-slate-700/50 overflow-hidden shadow-2xl">
       {/* Title bar */}
       <div className="flex items-center justify-between px-3 py-2 border-b border-slate-700/50 text-[10px]">
         <span className="text-slate-400 font-medium">AAPL • RSI(2) Mean Reversion • 1Y</span>
-        <div className="flex gap-1">
-          <span className="text-emerald-400">Net P/L: +$5,200</span>
-          <span className="text-slate-500">|</span>
-          <span className="text-slate-400">PF: 3.59</span>
-          <span className="text-slate-500">|</span>
-          <span className="text-slate-400">WR: 67%</span>
+        <div className="flex gap-1 text-[9px]">
+          <span className="text-emerald-400 font-medium">+$5,200</span>
+          <span className="text-slate-600">|</span>
+          <span className="text-slate-500">PF 3.59</span>
+          <span className="text-slate-600">|</span>
+          <span className="text-slate-500">WR 67%</span>
         </div>
       </div>
-      {/* Candle area */}
-      <div className="h-36 md:h-44 relative px-2 py-3">
-        {/* Simulated candles */}
-        <div className="flex items-end gap-[2px] h-full">
-          {[65,58,62,55,50,54,60,67,63,70,75,72,68,74,80,78,82,76,71,73,78,84,80,86,90,88,85,82,87,92,95,90,88,93,97,94,91,96,100,98,95,92,88,91,86,89,94,97,93,90].map((h, i) => (
-            <div key={i} className="flex-1 flex flex-col justify-end">
-              <div
-                className={`w-full rounded-[1px] ${i % 3 === 0 ? 'bg-red-400/80' : 'bg-emerald-400/80'}`}
-                style={{ height: `${h}%`, minHeight: '2px' }}
-              />
-            </div>
-          ))}
+
+      {/* Price scale on right */}
+      <div className="relative">
+        {/* Grid lines */}
+        <div className="absolute inset-0 flex flex-col justify-between py-2 pointer-events-none">
+          {[0,1,2,3].map(i => <div key={i} className="border-b border-slate-700/20 w-full" />)}
         </div>
-        {/* Trade markers */}
-        <div className="absolute top-4 left-[18%] text-emerald-400 text-[9px] font-bold">▲ BUY</div>
-        <div className="absolute top-3 left-[35%] text-red-400 text-[9px] font-bold">▼ SELL +$1.2K</div>
-        <div className="absolute bottom-8 left-[55%] text-emerald-400 text-[9px] font-bold">▲ BUY</div>
-        <div className="absolute top-3 right-[20%] text-red-400 text-[9px] font-bold">▼ SELL +$2.1K</div>
-      </div>
-      {/* Equity curve */}
-      <div className="h-12 border-t border-slate-700/30 px-2 py-1">
-        <div className="text-[8px] text-slate-500 mb-0.5">Equity</div>
-        <svg viewBox="0 0 200 30" className="w-full h-7" preserveAspectRatio="none">
-          <path d="M0,25 L10,23 L20,24 L30,22 L40,20 L50,18 L60,16 L70,17 L80,14 L90,12 L100,13 L110,10 L120,11 L130,8 L140,9 L150,6 L160,7 L170,5 L180,4 L190,3 L200,2" fill="none" stroke="#26a69a" strokeWidth="1.5" />
-          <path d="M0,25 L10,23 L20,24 L30,22 L40,20 L50,18 L60,16 L70,17 L80,14 L90,12 L100,13 L110,10 L120,11 L130,8 L140,9 L150,6 L160,7 L170,5 L180,4 L190,3 L200,2 L200,30 L0,30 Z" fill="rgba(38,166,154,0.1)" />
+
+        {/* Price labels */}
+        <div className="absolute right-0 top-0 bottom-0 w-12 flex flex-col justify-between py-2 text-[8px] text-slate-500 text-right pr-1.5 z-10 bg-gradient-to-l from-[#131722] via-[#131722] to-transparent">
+          <span>$185</span><span>$175</span><span>$165</span><span>$155</span><span>$145</span>
+        </div>
+
+        {/* Candlestick SVG */}
+        <svg viewBox="0 0 400 150" className="w-full h-40 md:h-48" preserveAspectRatio="none">
+          {/* EMA line (smooth curve through candle midpoints) */}
+          <path d="M5,108 C20,105 40,100 60,95 80,92 100,85 120,80 140,82 160,75 180,70 200,65 220,60 240,55 260,50 280,45 300,40 320,35 340,32 360,35 380,38 395,42" fill="none" stroke="#FF6D00" strokeWidth="1" opacity="0.6" />
+          <path d="M5,112 C20,110 40,108 60,100 80,98 100,92 120,88 140,90 160,82 180,78 200,72 220,68 240,62 260,55 280,50 300,45 320,40 340,38 360,42 380,46 395,50" fill="none" stroke="#2962FF" strokeWidth="1" opacity="0.6" />
+
+          {/* Candles */}
+          {candles.map(([o, c, h, l, bull], i) => {
+            const x = 5 + i * 10;
+            const top = 145 - h * 1.4;
+            const bot = 145 - l * 1.4;
+            const bodyTop = 145 - Math.max(o, c) * 1.4;
+            const bodyBot = 145 - Math.min(o, c) * 1.4;
+            const color = bull ? "#26a69a" : "#ef5350";
+            return (
+              <g key={i}>
+                {/* Wick */}
+                <line x1={x+3} y1={top} x2={x+3} y2={bot} stroke={color} strokeWidth="0.8" />
+                {/* Body */}
+                <rect x={x} y={bodyTop} width={6} height={Math.max(bodyBot - bodyTop, 1)} fill={color} rx="0.5" />
+              </g>
+            );
+          })}
+
+          {/* Trade markers */}
+          <g>
+            {/* Buy 1 */}
+            <polygon points="55,125 60,118 65,125" fill="#26a69a" />
+            <text x="60" y="132" textAnchor="middle" fill="#26a69a" fontSize="6" fontWeight="bold">BUY</text>
+            {/* Sell 1 */}
+            <polygon points="135,48 140,55 145,48" fill="#ef5350" />
+            <text x="140" y="44" textAnchor="middle" fill="#ef5350" fontSize="6" fontWeight="bold">+$1.8K</text>
+            {/* Buy 2 */}
+            <polygon points="175,82 180,75 185,82" fill="#26a69a" />
+            <text x="180" y="89" textAnchor="middle" fill="#26a69a" fontSize="6" fontWeight="bold">BUY</text>
+            {/* Sell 2 */}
+            <polygon points="305,22 310,29 315,22" fill="#ef5350" />
+            <text x="310" y="18" textAnchor="middle" fill="#ef5350" fontSize="6" fontWeight="bold">+$3.4K</text>
+          </g>
         </svg>
       </div>
+
+      {/* Volume bars */}
+      <div className="h-6 border-t border-slate-700/30 px-1 flex items-end gap-[2px]">
+        {candles.map(([,,,,bull], i) => (
+          <div key={i} className="flex-1" style={{height: `${15 + Math.random() * 85}%`, background: bull ? 'rgba(38,166,154,0.3)' : 'rgba(239,83,80,0.3)'}} />
+        ))}
+      </div>
+
+      {/* Equity curve */}
+      <div className="h-14 border-t border-slate-700/30 px-1 py-1 relative">
+        <div className="absolute left-2 top-1 text-[7px] text-slate-500">Equity Curve</div>
+        <div className="absolute right-1.5 top-1 text-[8px] text-emerald-400 font-medium">$105,200</div>
+        <svg viewBox="0 0 400 40" className="w-full h-10 mt-1" preserveAspectRatio="none">
+          {/* Initial capital line */}
+          <line x1="0" y1="32" x2="400" y2="32" stroke="#475569" strokeWidth="0.5" strokeDasharray="4 4" />
+          {/* Equity */}
+          <path d="M0,32 L20,31 L40,33 L60,30 L80,28 L100,25 L120,22 L140,24 L160,20 L180,18 L200,15 L220,16 L240,13 L260,10 L280,8 L300,6 L320,5 L340,4 L360,7 L380,9 L400,8" fill="none" stroke="#26a69a" strokeWidth="1.5" />
+          <path d="M0,32 L20,31 L40,33 L60,30 L80,28 L100,25 L120,22 L140,24 L160,20 L180,18 L200,15 L220,16 L240,13 L260,10 L280,8 L300,6 L320,5 L340,4 L360,7 L380,9 L400,8 L400,40 L0,40 Z" fill="rgba(38,166,154,0.15)" />
+          {/* Buy & hold dashed */}
+          <path d="M0,32 L40,31 L80,29 L120,27 L160,25 L200,22 L240,19 L280,16 L320,14 L360,12 L400,11" fill="none" stroke="#475569" strokeWidth="1" strokeDasharray="3 3" />
+        </svg>
+      </div>
+
       {/* Strategy tester tabs */}
       <div className="flex border-t border-slate-700/50 text-[9px]">
         <div className="px-3 py-1.5 text-blue-400 border-b-2 border-blue-400 font-medium">Overview</div>
