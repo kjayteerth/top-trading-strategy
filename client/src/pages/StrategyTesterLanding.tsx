@@ -387,45 +387,83 @@ export default function StrategyTesterLanding() {
           </section>
 
           {/* ═══════ PRICING ═══════ */}
-          <section className="py-14 max-w-3xl mx-auto text-center" id="pricing">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Simple pricing. No subscriptions.</h2>
-            <p className="text-slate-400 mb-8 text-sm">Buy once, own forever. All features included. Unlimited strategies.</p>
-            <Card className="bg-slate-800/30 border-emerald-500/20 rounded-2xl overflow-hidden">
-              <CardContent className="p-8">
-                <div className="flex items-baseline justify-center gap-1 mb-2">
-                  <span className="text-5xl font-bold text-white">$29</span>
-                  <span className="text-slate-400 text-sm">one-time</span>
+          <section className="py-14 max-w-5xl mx-auto" id="pricing">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2 text-center">Simple pricing. All features included.</h2>
+            <p className="text-slate-400 mb-8 text-sm text-center">Every plan includes the full product. Choose how long you want access.</p>
+            <div className="grid md:grid-cols-3 gap-5">
+
+              {/* Monthly */}
+              <Card className="bg-slate-800/30 border-slate-700 rounded-2xl overflow-hidden">
+                <CardContent className="p-6 text-center">
+                  <h3 className="text-white font-semibold mb-1">Monthly</h3>
+                  <p className="text-slate-500 text-xs mb-4">Try it risk-free</p>
+                  <div className="flex items-baseline justify-center gap-1 mb-1">
+                    <span className="text-4xl font-bold text-white">$29</span>
+                    <span className="text-slate-400 text-sm">/month</span>
+                  </div>
+                  <p className="text-slate-500 text-[10px] mb-5">Cancel anytime</p>
+                  <a href={CHECKOUT} className="lemonsqueezy-button block w-full py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition-all no-underline text-center">
+                    Get Monthly
+                  </a>
+                  <ul className="mt-5 space-y-2 text-left text-xs text-slate-400">
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />All features included</li>
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />3 machine activations</li>
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Updates during subscription</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              {/* Annual — Highlighted */}
+              <Card className="bg-slate-800/30 border-emerald-500/40 rounded-2xl overflow-hidden relative">
+                <div className="absolute top-0 left-0 right-0 bg-emerald-500 text-white text-[10px] font-bold text-center py-1 uppercase tracking-wider">
+                  Most Popular — Save 72%
                 </div>
-                <p className="text-slate-500 text-xs mb-6">No monthly fees. No hidden costs. No subscription.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left text-sm text-slate-300 mb-6 max-w-md mx-auto">
-                  {[
-                    "100% TradingView accuracy",
-                    "Monte Carlo + Walk-Forward",
-                    "Confidence scoring (A-F)",
-                    "Curve-fit detection",
-                    "50+ indicators",
-                    "Multi-symbol testing",
-                    "AI assistant (BYOK)",
-                    "PineScript + Python",
-                    "Bar replay",
-                    "Runs offline forever",
-                    "3 machine activations",
-                    "All future updates",
-                  ].map((f) => (
-                    <div key={f} className="flex items-center gap-2">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span className="text-xs">{f}</span>
-                    </div>
-                  ))}
-                </div>
-                <a href={CHECKOUT} className="lemonsqueezy-button inline-flex items-center gap-2 px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/25 no-underline">
-                  Buy Strategy Tester <ArrowRight className="w-5 h-5" />
-                </a>
-                <p className="text-xs text-slate-500 mt-3">
-                  Or <Link href="/strategy-tester/demo" className="text-blue-400 hover:underline">try the free demo</Link> first — no signup needed.
-                </p>
-              </CardContent>
-            </Card>
+                <CardContent className="p-6 pt-8 text-center">
+                  <h3 className="text-white font-semibold mb-1">Annual</h3>
+                  <p className="text-slate-500 text-xs mb-4">Best value for active traders</p>
+                  <div className="flex items-baseline justify-center gap-1 mb-1">
+                    <span className="text-4xl font-bold text-white">$99</span>
+                    <span className="text-slate-400 text-sm">/year</span>
+                  </div>
+                  <p className="text-slate-500 text-[10px] mb-5">Just $8.25/month</p>
+                  <a href={CHECKOUT} className="lemonsqueezy-button block w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-sm transition-all hover:shadow-lg hover:shadow-emerald-500/25 no-underline text-center">
+                    Get Annual — Save 72%
+                  </a>
+                  <ul className="mt-5 space-y-2 text-left text-xs text-slate-400">
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />All features included</li>
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />3 machine activations</li>
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Updates during subscription</li>
+                    <li className="flex gap-2"><Sparkles className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Priority support</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              {/* Lifetime */}
+              <Card className="bg-slate-800/30 border-slate-700 rounded-2xl overflow-hidden">
+                <CardContent className="p-6 text-center">
+                  <h3 className="text-white font-semibold mb-1">Lifetime</h3>
+                  <p className="text-slate-500 text-xs mb-4">Pay once, own forever</p>
+                  <div className="flex items-baseline justify-center gap-1 mb-1">
+                    <span className="text-4xl font-bold text-white">$299</span>
+                    <span className="text-slate-400 text-sm">one-time</span>
+                  </div>
+                  <p className="text-slate-500 text-[10px] mb-5">Never pay again</p>
+                  <a href={CHECKOUT} className="lemonsqueezy-button block w-full py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition-all no-underline text-center">
+                    Get Lifetime
+                  </a>
+                  <ul className="mt-5 space-y-2 text-left text-xs text-slate-400">
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />All features included</li>
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />3 machine activations</li>
+                    <li className="flex gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Lifetime updates forever</li>
+                    <li className="flex gap-2"><Sparkles className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Priority support</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+            </div>
+            <p className="text-center text-xs text-slate-500 mt-5">
+              All plans include the full product. <Link href="/strategy-tester/demo" className="text-blue-400 hover:underline">Try the free demo</Link> before buying — no signup needed.
+            </p>
           </section>
 
           {/* ═══════ FOUNDER NOTE ═══════ */}
@@ -453,7 +491,7 @@ export default function StrategyTesterLanding() {
                 <FAQ q="Does it support Indian stocks (NSE/BSE/Nifty)?" a="Yes. Built-in support for NSE (.NS), BSE (.BO), Nifty 50, Bank Nifty. Also US stocks, forex, and crypto." />
                 <FAQ q="How is this different from TradingView's Strategy Tester?" a="TradingView runs your backtest. Strategy Tester matches those results — then adds Monte Carlo, walk-forward, confidence scoring, curve-fit detection, regime analysis, multi-symbol testing, and AI analysis." />
                 <FAQ q="Is my strategy data safe?" a="Strategy Tester runs 100% on your machine. Your strategies and data never leave your computer." />
-                <FAQ q="What does it cost?" a="One-time purchase of $29. No monthly subscription. Includes all features, all future updates, 3 machine activations. Free demo available." />
+                <FAQ q="What does it cost?" a="Three plans: Monthly ($29/mo), Annual ($99/year — save 72%), or Lifetime ($299 one-time — pay once, own forever). All plans include every feature. Free demo available — no signup needed." />
                 <FAQ q="How fast is it?" a="37,000 bars per second. A 3+ year backtest on 15-minute data completes in under 1 second. Monte Carlo with 1,000 simulations: 0.1 seconds." />
               </CardContent>
             </Card>
@@ -467,7 +505,7 @@ export default function StrategyTesterLanding() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href={CHECKOUT} className="lemonsqueezy-button px-9 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2 mx-auto sm:mx-0 no-underline">
-                Buy Strategy Tester — $29 <ArrowRight className="w-5 h-5" />
+                Buy Strategy Tester <ArrowRight className="w-5 h-5" />
               </a>
               <Link href="/strategy-tester/demo">
                 <span className="px-9 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-lg transition-all border border-slate-700 flex items-center gap-2 mx-auto sm:mx-0 cursor-pointer">
