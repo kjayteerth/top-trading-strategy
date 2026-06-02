@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -41,7 +40,9 @@ function FAQ({ q, a }: { q: string; a: string }) {
   );
 }
 
-const CHECKOUT = "https://strategytester.lemonsqueezy.com/checkout/buy/34983d31-af2c-4ec1-8ddb-e85571be3405?embed=1";
+const MONTHLY_CHECKOUT = "https://checkout.dodopayments.com/buy/pdt_0Ng6Z1RT50tMxgkg1LHx3?quantity=1&showDiscounts=false";
+const YEARLY_CHECKOUT = "https://checkout.dodopayments.com/buy/pdt_0Ng6ZCVEEkAxRuDnDkEtR?quantity=1&showDiscounts=false";
+const LIFETIME_CHECKOUT = "https://checkout.dodopayments.com/buy/pdt_0Ng6ZPyPgpOSqI1XyZ8BU?quantity=1&showDiscounts=false";
 
 /* ── Product mockups (CSS-only, no images needed) ────── */
 
@@ -194,15 +195,7 @@ function ConfidenceMockup() {
 /* ── Page ─────────────────────────────────────────────── */
 
 export default function StrategyTesterLanding() {
-  useEffect(() => {
-    if (!document.querySelector('script[src*="lemon.js"]')) {
-      const s = document.createElement("script");
-      s.src = "https://assets.lemonsqueezy.com/lemon.js";
-      s.defer = true;
-      document.body.appendChild(s);
-    }
-  }, []);
-
+  // Use Dodo Payments for checkout
   return (
     <>
       <SEOHead
@@ -246,7 +239,7 @@ export default function StrategyTesterLanding() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-2">
-                <a href={CHECKOUT} className="lemonsqueezy-button px-7 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2 no-underline text-base">
+                <a href="#pricing" className="px-7 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2 no-underline text-base">
                   Buy Strategy Tester <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link href="/strategy-tester/demo">
@@ -450,7 +443,7 @@ export default function StrategyTesterLanding() {
           </section>
 
           {/* ═══════ PRICING ═══════ */}
-          <section className="py-14 max-w-5xl mx-auto" id="pricing">
+          <section className="py-14 max-w-5xl mx-auto scroll-mt-24" id="pricing">
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-2 text-center">Simple pricing. All features included.</h2>
             <p className="text-slate-400 mb-8 text-sm text-center">Every plan includes the full product. Choose how long you want access.</p>
             <div className="grid md:grid-cols-3 gap-5">
@@ -465,7 +458,7 @@ export default function StrategyTesterLanding() {
                     <span className="text-slate-400 text-sm">/month</span>
                   </div>
                   <p className="text-slate-500 text-[10px] mb-5">Cancel anytime</p>
-                  <a href={CHECKOUT} className="lemonsqueezy-button block w-full py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition-all no-underline text-center">
+                  <a href={MONTHLY_CHECKOUT} target="_blank" rel="noopener noreferrer" className="block w-full py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition-all no-underline text-center">
                     Get Monthly
                   </a>
                   <ul className="mt-5 space-y-2 text-left text-xs text-slate-400">
@@ -489,7 +482,7 @@ export default function StrategyTesterLanding() {
                     <span className="text-slate-400 text-sm">/year</span>
                   </div>
                   <p className="text-slate-500 text-[10px] mb-5">Just $8.25/month</p>
-                  <a href={CHECKOUT} className="lemonsqueezy-button block w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-sm transition-all hover:shadow-lg hover:shadow-emerald-500/25 no-underline text-center">
+                  <a href={YEARLY_CHECKOUT} target="_blank" rel="noopener noreferrer" className="block w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-sm transition-all hover:shadow-lg hover:shadow-emerald-500/25 no-underline text-center">
                     Get Annual — Save 72%
                   </a>
                   <ul className="mt-5 space-y-2 text-left text-xs text-slate-400">
@@ -511,7 +504,7 @@ export default function StrategyTesterLanding() {
                     <span className="text-slate-400 text-sm">one-time</span>
                   </div>
                   <p className="text-slate-500 text-[10px] mb-5">Never pay again</p>
-                  <a href={CHECKOUT} className="lemonsqueezy-button block w-full py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition-all no-underline text-center">
+                  <a href={LIFETIME_CHECKOUT} target="_blank" rel="noopener noreferrer" className="block w-full py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition-all no-underline text-center">
                     Get Lifetime
                   </a>
                   <ul className="mt-5 space-y-2 text-left text-xs text-slate-400">
@@ -567,7 +560,7 @@ export default function StrategyTesterLanding() {
               Try the demo free. When you're ready — buy once, own forever.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href={CHECKOUT} className="lemonsqueezy-button px-9 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2 mx-auto sm:mx-0 no-underline">
+              <a href="#pricing" className="px-9 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2 mx-auto sm:mx-0 no-underline">
                 Buy Strategy Tester <ArrowRight className="w-5 h-5" />
               </a>
               <Link href="/strategy-tester/demo">

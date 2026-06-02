@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import SEOHead from "@/components/SEOHead";
@@ -11,18 +10,10 @@ import {
 
 const DOWNLOAD_URL = "/downloads/StrategyTester_v2.0.zip";
 const VERSION = "2.0";
-const FILE_SIZE = "221 KB";
+const FILE_SIZE = "220 KB";
 
 export default function StrategyTesterDownload() {
-  useEffect(() => {
-    if (!document.querySelector('script[src*="lemon.js"]')) {
-      const script = document.createElement("script");
-      script.src = "https://assets.lemonsqueezy.com/lemon.js";
-      script.defer = true;
-      document.body.appendChild(script);
-    }
-  }, []);
-
+  // Use Dodo Payments for checkout
   return (
     <>
       <SEOHead
@@ -124,7 +115,7 @@ export default function StrategyTesterDownload() {
           <Card className="bg-slate-800/30 border-slate-700 mb-8">
             <CardContent className="p-6">
               <h2 className="text-xl font-bold text-white mb-6" id="install">
-                Installation & Activation Guide
+                Installation &amp; Activation Guide
               </h2>
 
               {/* Prerequisites */}
@@ -152,13 +143,12 @@ export default function StrategyTesterDownload() {
                     <span className="text-blue-400 font-bold">1</span>
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-white font-semibold mb-2">Download & Extract</h3>
+                    <h3 className="text-white font-semibold mb-2">Download &amp; Extract</h3>
                     <p className="text-slate-400 text-sm mb-3">
                       Click the download button above to get <code className="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-300">StrategyTester_v2.0.zip</code>.
                       Extract (unzip) it to any folder on your computer.
                     </p>
                     <div className="bg-slate-900/50 rounded-lg p-3 text-xs font-mono text-slate-400">
-                      <span className="text-slate-500"># Example: extract to your home folder</span><br />
                       <span className="text-slate-500"># Windows: Right-click → Extract All</span><br />
                       <span className="text-slate-500"># macOS: Double-click the zip file</span>
                     </div>
@@ -167,98 +157,58 @@ export default function StrategyTesterDownload() {
 
                 {/* Step 2 */}
                 <div className="flex gap-4">
-                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/20 rounded-xl flex items-center justify-center shrink-0">
-                    <span className="text-blue-400 font-bold">2</span>
+                  <div className="w-10 h-10 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center shrink-0">
+                    <span className="text-emerald-400 font-bold">2</span>
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-white font-semibold mb-2">Run Setup</h3>
+                    <h3 className="text-white font-semibold mb-2">Open the Launcher</h3>
                     <p className="text-slate-400 text-sm mb-3">
-                      Open a terminal (Command Prompt on Windows, Terminal on macOS) in the extracted folder and run:
+                      Open the extracted <code className="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-300">StrategyTester</code> folder
+                      and double-click the launcher for your system:
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                       <div className="bg-slate-900/50 rounded-lg p-3">
                         <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                          <Apple className="w-3 h-3" /> macOS / Linux
+                          <Apple className="w-3 h-3" /> macOS
                         </div>
-                        <code className="text-emerald-400 text-sm">bash setup.sh</code>
+                        <code className="text-emerald-400 text-sm">Strategy Tester (Mac).command</code>
                       </div>
                       <div className="bg-slate-900/50 rounded-lg p-3">
                         <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
                           <Monitor className="w-3 h-3" /> Windows
                         </div>
-                        <code className="text-emerald-400 text-sm">double-click setup.bat</code>
+                        <code className="text-emerald-400 text-sm">Strategy Tester (Windows).bat</code>
                       </div>
                     </div>
-                    <p className="text-slate-400 text-sm mt-3">
-                      This creates a virtual environment and installs all dependencies automatically.
+                    <p className="text-slate-400 text-sm mb-3">
+                      <strong className="text-slate-300">That's it!</strong> On first run, dependencies are installed automatically.
+                      Your browser opens to an activation screen — paste your license key and click <strong className="text-emerald-400">Activate</strong>.
                     </p>
+                    <div className="bg-slate-900/50 rounded-lg p-4">
+                      <div className="flex items-start gap-3">
+                        <Key className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-slate-300 text-sm font-medium mb-1">License Activation</p>
+                          <p className="text-slate-400 text-sm mb-2">
+                            On first launch, a clean activation screen appears in your browser.
+                            Enter the license key you received after purchase.
+                          </p>
+                          <p className="text-slate-500 text-xs">
+                            Key format: <code className="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-300">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</code>
+                          </p>
+                          <p className="text-slate-500 text-xs mt-1">
+                            Don't have a key? <a href="/strategy-tester#pricing" className="text-blue-400 hover:underline">Purchase a license</a> to get one instantly.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 {/* Step 3 */}
                 <div className="flex gap-4">
-                  <div className="w-10 h-10 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center shrink-0">
-                    <Key className="w-5 h-5 text-emerald-400" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-white font-semibold mb-2">Activate Your License</h3>
-                    <p className="text-slate-400 text-sm mb-3">
-                      During setup, you'll be prompted to enter your license key. Paste the key
-                      you received after purchase (format: <code className="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-300">BTE-XXXX-XXXX-XXXX-XXXX</code>).
-                    </p>
-                    <div className="bg-slate-900/50 rounded-lg p-3 text-xs font-mono text-slate-400">
-                      <span className="text-slate-500">════════════════════════════════════════</span><br />
-                      <span className="text-slate-500">  STRATEGY TESTER — LICENSE ACTIVATION</span><br />
-                      <span className="text-slate-500">════════════════════════════════════════</span><br />
-                      <span className="text-slate-300">  Machine ID: BTE-XXXX-XXXX</span><br />
-                      <br />
-                      <span className="text-slate-300">  Enter your license key: </span>
-                      <span className="text-emerald-400">BTE-XXXX-XXXX-XXXX-XXXX</span><br />
-                      <br />
-                      <span className="text-emerald-400">  License activated successfully!</span>
-                    </div>
-                    <p className="text-slate-500 text-xs mt-2">
-                      Don't have a key? <a href="https://strategytester.lemonsqueezy.com/checkout/buy/34983d31-af2c-4ec1-8ddb-e85571be3405?embed=1" className="text-blue-400 hover:underline lemonsqueezy-button">Purchase a license</a> to get one instantly.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Step 4 */}
-                <div className="flex gap-4">
                   <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/20 rounded-xl flex items-center justify-center shrink-0">
-                    <span className="text-blue-400 font-bold">4</span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-white font-semibold mb-2">Start Strategy Tester</h3>
-                    <p className="text-slate-400 text-sm mb-3">
-                      After setup, start the application:
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div className="bg-slate-900/50 rounded-lg p-3">
-                        <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                          <Apple className="w-3 h-3" /> macOS / Linux
-                        </div>
-                        <code className="text-emerald-400 text-sm">bash start.sh</code>
-                      </div>
-                      <div className="bg-slate-900/50 rounded-lg p-3">
-                        <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                          <Monitor className="w-3 h-3" /> Windows
-                        </div>
-                        <code className="text-emerald-400 text-sm">double-click start.bat</code>
-                      </div>
-                    </div>
-                    <p className="text-slate-400 text-sm mt-3">
-                      Your browser opens at{" "}
-                      <code className="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-300">http://localhost:5050</code>{" "}
-                      — you're ready to backtest!
-                    </p>
-                  </div>
-                </div>
-
-                {/* Step 5 */}
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/20 rounded-xl flex items-center justify-center shrink-0">
-                    <span className="text-blue-400 font-bold">5</span>
+                    <span className="text-blue-400 font-bold">3</span>
                   </div>
                   <div className="flex-1">
                     <h3 className="text-white font-semibold mb-2">Run Your First Backtest</h3>
